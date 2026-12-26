@@ -1,8 +1,44 @@
-# Nextrak
+<p align="center">
+  <img src="app/icon.png" alt="Nextrak logo" width="112" height="112">
+</p>
 
-**Missed your train? Here's how you can still get there.**
+<h1 align="center">Nextrak</h1>
+
+<p align="center"><strong>Missed your train? Here's how you can still get there.</strong></p>
+
+<p align="center">
+  Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · English and 22 Indian languages
+</p>
 
 Nextrak tells you whether you can still catch your train, and if not, which trains or roads will get you to your destination.
+
+## Features
+
+- **A clear verdict** on your train: Safe, Tight or Missed.
+- **Backup routes:** direct trains, one change at a junction, road then train, or road all the way.
+- **Running-late slider** that shows what a delay costs you.
+- **Leave-by countdown**, with your drive to the station counted if you allow location.
+- **Ticket prices** by class.
+- **Share** your new plan as a ticket picture or text, or add it to your calendar.
+- **Quick start:** nearest station, train search by name, recent trips.
+- **Railway helpline 139** one tap away.
+- **English and all 22 official Indian languages**, chosen with the globe button.
+- **12 or 24-hour time, light or dark mode**, and a layout made for phones.
+
+## Languages
+
+| | | |
+|---|---|---|
+| Assamese · অসমীয়া | Bengali · বাংলা | Bodo · बड़ो |
+| Dogri · डोगरी | Gujarati · ગુજરાતી | Hindi · हिन्दी |
+| Kannada · ಕನ್ನಡ | Kashmiri · کٲشُر | Konkani · कोंकणी |
+| Maithili · मैथिली | Malayalam · മലയാളം | Manipuri · ꯃꯩꯇꯩꯂꯣꯟ |
+| Marathi · मराठी | Nepali · नेपाली | Odia · ଓଡ଼ିଆ |
+| Punjabi · ਪੰਜਾਬੀ | Sanskrit · संस्कृतम् | Santali · ᱥᱟᱱᱛᱟᱲᱤ |
+| Sindhi · सिन्धी | Tamil · தமிழ் | Telugu · తెలుగు |
+| Urdu · اردو | English | |
+
+Station and train names stay in English.
 
 ## How to use it
 
@@ -11,40 +47,109 @@ Nextrak tells you whether you can still catch your train, and if not, which trai
 3. **Say when you can reach the station.** Pick the date and time (India time). To work it out from where you are, tap **How far am I from …?**
 4. **Tap Find my options.**
 
-New here? Tap **Try the demo** to fill in a sample trip from Udalguri to Guwahati. Trips you have searched are listed under **Recent trips**: tap one to search it again.
+New here? Tap **Try the demo** to fill in a sample trip from Udalguri to Guwahati.
 
-## Reading your results
+### Reading your results
 
-| Label | Meaning |
+| Label | Time to spare |
 |---|---|
-| **Safe** | 45 minutes or more to spare |
-| **Tight** | 15 to 44 minutes to spare |
-| **Missed** | Less than 15 minutes, or the train has gone |
+| **Safe** | 45 minutes or more |
+| **Tight** | 15 to 44 minutes |
+| **Missed** | Under 15 minutes, or the train has gone |
 
-- **Your train** comes first, with how early or late you will be.
-- **The countdown** shows how long you have to reach the station. Tap **Count my drive too** to see when to leave.
-- **Other trains** include direct services and journeys with one change. When direct trains are few, Nextrak looks for a change at junctions along your way.
-- **By road** shows the drive to a nearby junction for an onward train, or the drive all the way.
-- **Running late?** Move the slider to see which options you would still make. Missed ones drop to the bottom.
-- **Someone waiting?** Use **Share picture** or **Share text** to send them your new trains and arrival time.
-- **Ticket price** shows what each class costs on that train, per person in the general quota.
-- **Add to calendar** saves a reminder for each new train.
-- **Call railway helpline 139** is at the bottom of the results.
+Check your train on [NTES](https://enquiry.indianrail.gov.in/mntes/), the National Train Enquiry System, before you travel. The bottom of every result shows where its times came from and when they were last updated. Road times do not include traffic or finding a ride.
 
-Switch between 12-hour and 24-hour time, or light and dark mode, at the top of the page. The globe button changes the language: English or any of India's 22 official languages.
+## Technical details
 
-## Before you travel
+### Stack
 
-Check your train on [NTES](https://enquiry.indianrail.gov.in/mntes/), the National Train Enquiry System. The bottom of every result shows where its times came from and when they were last updated. Road times do not include traffic or finding a ride.
+| Layer | Used |
+|---|---|
+| Framework | Next.js 16 (App Router, Cache Components, Turbopack) |
+| UI | React 19, Tailwind CSS 4, Barlow Condensed and Noto Sans |
+| Language | TypeScript |
+| Tests and checks | Vitest, ESLint, `tsc` |
+| Storage | No database. Settings and recent trips stay in the browser. |
 
-## Your location
+### Architecture
 
-Nextrak asks for your location only when you tap a button that needs it, and does not save it. To measure a drive, it is sent to the OSRM map service. To find your nearest station, it is sent to Nextrak. Recent trips stay in your browser.
+```mermaid
+flowchart LR
+  UI["Browser: search form and results"] --> API["Next.js route handlers"]
+  API --> RR["RailRadar: schedules and live delays"]
+  API --> RC["RailCore: backup timetable"]
+  API --> SD["Sample timetable"]
+  API --> OSRM["OSRM: road routes"]
+  API --> IR["IRCTC API: fares"]
+  UI --> PLAN["planTrip: runs in the browser"]
+```
+
+The server gathers every leg that could matter for a search, once. The browser then works out the options with a pure function, [`planTrip`](lib/search.ts), so moving the delay slider is instant and sends no requests. API keys are read only on the server.
+
+### How routes are planned
+
+- **Verdict:** the smallest gap in the journey decides it, whether that is boarding or a change.
+- **Backups:** only trains with at least 30 minutes to board or change are recommended, because a split journey uses separate tickets.
+- **Ordering:** direct trains first, then journeys with one change, each by earliest arrival. Three are offered, at most two of them direct when a change also works.
+- **Delays:** an option you were offered stays listed if your delay makes you miss it, marked and moved to the bottom.
+- **Running days and midnight:** trains are filtered by the days they run, and connections that fall on the next day are searched.
+
+### Finding a change of train
+
+[`pickJunctions`](lib/junctions.ts) chooses from 84 major interchange stations:
+
+1. Keep the junctions that bring you closer to your destination without a long detour (at most 35%, or 60 km on short trips).
+2. Try the one nearest your start first, since a small station's trains mostly run to it.
+3. Then prefer the better connected ones.
+
+Junctions are searched when there are fewer than three catchable direct trains: two at once, and a third only if neither connects. Around Udalguri, the Rangiya junction is always checked.
+
+For road then train, a junction found this way must be within 150 km of your station. Road all the way is offered up to 300 km.
+
+### Data sources and fallbacks
+
+| Data | Source | Cached for | If it fails |
+|---|---|---|---|
+| Schedules | [RailRadar](https://railradar.in) | Days | RailCore, then sample trains |
+| Live delays | RailRadar | 3 minutes | RailCore, then sample trains; scheduled times where none are reported |
+| Backup timetable | [RailCore](https://railcore.tech/developers) | Days | Sample trains |
+| Ticket prices | [IRCTC API](https://irctc.dev) | Hours | A "price unavailable" message |
+| Road distance | [OSRM](https://project-osrm.org) | Weeks | Saved estimates for the demo trip |
+| Stations | Bundled JSON (9,000+ stations) | Built in | Works offline |
+
+Sample trains are made up, and are labeled as samples wherever they appear. Live status is requested for at most six trains per search, to protect the monthly quota. Fares are per person in the general quota.
+
+### API routes
+
+| Route | Parameters | Returns |
+|---|---|---|
+| `GET /api/routes` | `from`, `to`, `train`, `date`, `at` | Every leg and road route for a search |
+| `GET /api/trains` | `from`, `to`, `date`, `ends` | Trains to pick by name |
+| `GET /api/stations` | `q` | Station search |
+| `GET /api/stations/location` | `code` | A station's coordinates |
+| `POST /api/stations/nearest` | `lat`, `lng` (body) | The three closest stations |
+| `GET /api/fare` | `train`, `from`, `to` | Price in each class |
+
+Values that go into an outside service's address are checked against a strict pattern first.
+
+### Translations
+
+The English sentence is the key, so English needs no file. Each other language is a JSON file in [`lib/i18n`](lib/i18n), loaded only when chosen. Urdu and Kashmiri are laid out right to left, and dates follow the chosen language where the browser supports it. A test checks that every language has every sentence with the same placeholders.
+
+### Privacy
+
+Nextrak asks for your location only when you tap a button that needs it, and does not save it. To measure a drive, it is sent to the OSRM map service. To find your nearest station, it is sent to Nextrak in the request body, never in the address. Settings and recent trips stay in your browser.
 
 ## Run it
 
+You need Node.js 20.9 or later.
+
 ```bash
 npm install
+```
+
+```bash
+cp .env.example .env.local
 ```
 
 ```bash
@@ -53,7 +158,39 @@ npm run dev
 
 Then open http://localhost:3000.
 
-For live train times, copy `.env.example` to `.env.local` and add a [RailRadar](https://railradar.in) API key. A [RailCore](https://railcore.tech/developers) key adds a timetable backup, and an [IRCTC API](https://irctc.dev) key adds ticket prices. Without a key, Nextrak shows made-up sample trains, labelled as samples.
+### Keys
+
+All keys are optional. Without a train data key, Nextrak shows sample trains.
+
+| Variable | For |
+|---|---|
+| `RAILRADAR_API_KEY` | Schedules and live delays |
+| `RAILCORE_API_KEY` | Backup timetable |
+| `RAILCORE_BASE_URL` | RailCore address (the default is in `.env.example`) |
+| `IRCTC_API_KEY` | Ticket prices |
+
+`.env.local` is ignored by Git. On Vercel, add the same variables in the project's environment settings.
+
+### Checks
+
+| Command | Does |
+|---|---|
+| `npm test` | Unit and API tests |
+| `npm run typecheck` | Type check |
+| `npm run lint` | Lint |
+| `npm run build` | Production build |
+
+## Project layout
+
+```text
+app/            Pages and API route handlers
+components/     Screens, controls, sharing and calendar
+lib/            Route planning, data clients, stations
+  i18n/         Translations
+  sample/       Sample timetable
+tests/          Vitest tests
+public/         Logo
+```
 
 ## Data credits
 
