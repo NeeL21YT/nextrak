@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --color-signboard: #f5c400;
+  --color-ink: #17150f;
+  --color-safe: #127a45;
+  --color-missed: #c62f24;
+}
+
+@theme inline {
+  --font-sans: var(--font-noto-sans), sans-serif;
+  --font-display: var(--font-barlow-condensed), sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* A piece of track: two rails over evenly spaced sleepers. */
+.track {
+  background:
+    linear-gradient(var(--color-ink), var(--color-ink)) 0 7px / 100% 4px no-repeat,
+    linear-gradient(var(--color-ink), var(--color-ink)) 0 21px / 100% 4px no-repeat,
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 5px,
+      var(--color-ink) 5px 9px,
+      transparent 9px 14px
+    );
+}
