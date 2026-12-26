@@ -197,5 +197,5 @@
 "We could not read a trip from that. Say where you are and where you are going.": "ਇਸ ਤੋਂ ਯਾਤਰਾ ਸਮਝ ਨਹੀਂ ਆਈ। ਦੱਸੋ ਤੁਸੀਂ ਕਿੱਥੇ ਹੋ ਅਤੇ ਕਿੱਥੇ ਜਾਣਾ ਹੈ।",
 "The assistant is not available. Fill in the form below.": "ਸਹਾਇਕ ਹੁਣ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਹੇਠਾਂ ਵਾਲਾ ਫਾਰਮ ਭਰੋ।",
 "Allow the microphone to speak your trip.": "ਬੋਲ ਕੇ ਯਾਤਰਾ ਦੱਸਣ ਲਈ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ।",
-"Your words are sent to Google Gemini to read your trip. Nextrak does not save them.": "ਯਾਤਰਾ ਸਮਝਣ ਲਈ ਤੁਹਾਡੇ ਸ਼ਬਦ Google Gemini ਨੂੰ ਭੇਜੇ ਜਾਂਦੇ ਹਨ। Nextrak ਉਹਨਾਂ ਨੂੰ ਸੰਭਾਲਦਾ ਨਹੀਂ।"
+"Your words are sent to Google Gemini or Groq to read your trip. Nextrak does not save them.": "ਯਾਤਰਾ ਸਮਝਣ ਲਈ ਤੁਹਾਡੇ ਸ਼ਬਦ Google Gemini / Groq ਨੂੰ ਭੇਜੇ ਜਾਂਦੇ ਹਨ। Nextrak ਉਹਨਾਂ ਨੂੰ ਸੰਭਾਲਦਾ ਨਹੀਂ।"
 }

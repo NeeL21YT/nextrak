@@ -197,5 +197,5 @@
 "We could not read a trip from that. Say where you are and where you are going.": "ꯃꯁꯤꯗꯒꯤ ꯈꯣꯡꯆꯠ ꯈꯪꯕꯥ ꯉꯃꯗꯦ꯫ ꯅꯍꯥꯛ ꯀꯗꯥꯌꯗꯥ ꯂꯩꯕꯒꯦ ꯑꯃꯁꯨꯡ ꯀꯗꯥꯌꯗꯥ ꯆꯠꯀꯗꯒꯦ ꯍꯥꯌꯕꯤꯌꯨ꯫",
 "The assistant is not available. Fill in the form below.": "ꯃꯇꯦꯡ ꯄꯥꯡꯕꯤ ꯍꯧꯖꯤꯛ ꯐꯪꯗꯦ꯫ ꯃꯈꯥꯒꯤ ꯐꯣꯔꯝ ꯃꯦꯅꯁꯤꯜꯂꯨ꯫",
 "Allow the microphone to speak your trip.": "ꯉꯥꯡꯗꯨꯅꯥ ꯈꯣꯡꯆꯠ ꯍꯥꯌꯅꯕꯥ ꯃꯥꯏꯛꯔꯣꯐꯣꯟꯒꯤ ꯑꯌꯥꯕꯥ ꯄꯤꯕꯤꯌꯨ꯫",
-"Your words are sent to Google Gemini to read your trip. Nextrak does not save them.": "ꯈꯣꯡꯆꯠ ꯈꯪꯅꯕꯥ ꯅꯍꯥꯛꯀꯤ ꯋꯥꯍꯩꯁꯤꯡ Google Gemini ꯗꯥ ꯊꯥꯖꯤꯜꯂꯤ꯫ Nextrak ꯅꯥ ꯃꯗꯨ ꯊꯝꯖꯤꯟꯗꯦ꯫"
+"Your words are sent to Google Gemini or Groq to read your trip. Nextrak does not save them.": "ꯈꯣꯡꯆꯠ ꯈꯪꯅꯕꯥ ꯅꯍꯥꯛꯀꯤ ꯋꯥꯍꯩꯁꯤꯡ Google Gemini / Groq ꯗꯥ ꯊꯥꯖꯤꯜꯂꯤ꯫ Nextrak ꯅꯥ ꯃꯗꯨ ꯊꯝꯖꯤꯟꯗꯦ꯫"
 }

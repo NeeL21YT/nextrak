@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { askGemini, checked, MODELS, readReply, requestBody, type Heard } from "../lib/ask";
+import { ask, askGemini, checked, MODELS, readReply, requestBody, type Heard } from "../lib/ask";
 import { matchStation } from "../lib/station-search";
 
 const said = (over: Partial<Heard> = {}): Heard => ({
@@ -78,6 +78,29 @@ describe("tell us what happened", () => {
       date: "",
       time: "",
     });
+  });
+
+  it("asks Groq when Gemini cannot answer", async () => {
+    vi.stubEnv("GEMINI_API_KEY", "g");
+    vi.stubEnv("GROQ_API_KEY", "q");
+    const fetchMock = vi.fn(async (url: string, init: RequestInit) => {
+      if (url.includes("googleapis")) return new Response("", { status: 403 });
+      if (url.endsWith("/audio/transcriptions")) return Response.json({ text: "Udalguri to Guwahati" });
+      expect(String(init.body)).toContain("Udalguri to Guwahati");
+      return Response.json({ choices: [{ message: { content: '{"from":"Udalguri","heard":"copy"}' } }] });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    await expect(ask({ audio: "QUJD", mime: "audio/webm" }, "2026-12-26", "09:00")).resolves.toMatchObject({
+      from: "Udalguri",
+      heard: "Udalguri to Guwahati",
+    });
+    expect(fetchMock.mock.calls.map(([url]) => new URL(url).host)).toEqual([
+      "generativelanguage.googleapis.com",
+      "api.groq.com",
+      "api.groq.com",
+    ]);
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
   });
 
   it("does not take the train’s time as the time they arrive", () => {

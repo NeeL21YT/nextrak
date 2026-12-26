@@ -197,5 +197,5 @@
 "We could not read a trip from that. Say where you are and where you are going.": "ইয়াৰ পৰা যাত্ৰাটো বুজা নগ'ল। আপুনি ক'ত আছে আৰু ক'লৈ যাব কওক।",
 "The assistant is not available. Fill in the form below.": "সহায়কটো এতিয়া উপলব্ধ নহয়। তলৰ প্ৰপত্ৰখন পূৰণ কৰক।",
 "Allow the microphone to speak your trip.": "কথাৰে যাত্ৰা ক'বলৈ মাইক্ৰ'ফ'নৰ অনুমতি দিয়ক।",
-"Your words are sent to Google Gemini to read your trip. Nextrak does not save them.": "আপোনাৰ যাত্ৰা বুজিবলৈ কথাখিনি Google Gemini-লৈ পঠিওৱা হয়। Nextrak-এ সেয়া সঞ্চয় নকৰে।"
+"Your words are sent to Google Gemini or Groq to read your trip. Nextrak does not save them.": "আপোনাৰ যাত্ৰা বুজিবলৈ কথাখিনি Google Gemini / Groq-লৈ পঠিওৱা হয়। Nextrak-এ সেয়া সঞ্চয় নকৰে।"
 }

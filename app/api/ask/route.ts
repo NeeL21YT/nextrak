@@ -1,4 +1,4 @@
-import { askGemini, askKey, checked, type Words } from "../../../lib/ask";
+import { ask, askKey, checked, type Words } from "../../../lib/ask";
 import { nowIST, todayIST } from "../../../lib/demo";
 import { limited, LIMITS } from "../../../lib/rate-limit";
 import { findStation } from "../../../lib/station-data";
@@ -24,7 +24,7 @@ export async function POST(request: Request) {
 
   try {
     const today = todayIST();
-    const said = await askGemini(words, today, nowIST());
+    const said = await ask(words, today, nowIST());
     const from = findStation(said.from, said.fromCode) ?? null;
     let to = findStation(said.to, said.toCode) ?? null;
     if (to && to.code === from?.code) to = null;
@@ -37,7 +37,7 @@ export async function POST(request: Request) {
       ...checked(said, original, today),
     });
   } catch (error) {
-    console.warn(error instanceof Error ? error.message : "Gemini unavailable");
+    console.warn(error instanceof Error ? error.message : "Assistant unavailable");
     return Response.json({ error: "Assistant unavailable" }, { status: 502 });
   }
 }

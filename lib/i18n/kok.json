@@ -197,5 +197,5 @@
 "We could not read a trip from that. Say where you are and where you are going.": "हातूंतल्यान भोंवडी समजली ना. तुमी खंय आसात आनी खंय वचपाक जाय तें सांगात.",
 "The assistant is not available. Fill in the form below.": "पालवी आतां उपलब्ध ना. सकयलो फॉर्म भरात.",
 "Allow the microphone to speak your trip.": "उलोवन भोंवडी सांगपाक मायक्रोफोनाक परवानगी दियात.",
-"Your words are sent to Google Gemini to read your trip. Nextrak does not save them.": "तुमची भोंवडी समजपाक तुमचीं उतरां Google Gemini कडेन धाडटात. Nextrak तीं सांबाळून दवरिना."
+"Your words are sent to Google Gemini or Groq to read your trip. Nextrak does not save them.": "तुमची भोंवडी समजपाक तुमचीं उतरां Google Gemini / Groq कडेन धाडटात. Nextrak तीं सांबाळून दवरिना."
 }

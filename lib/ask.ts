@@ -1,9 +1,12 @@
 /**
- * "Tell us what happened": Gemini reads a passenger's own words, typed or spoken in
- * any language, and returns only what they said about the trip. It never supplies
- * trains or times; those still come from the timetable and the rules.
+ * "Tell us what happened": an AI model reads a passenger's own words, typed or spoken
+ * in any language, and returns only what they said about the trip. It never supplies
+ * trains or times; those still come from the timetable and the rules. Gemini is asked
+ * first, and Groq if Gemini cannot answer.
  */
-export const askKey = () => process.env.GEMINI_API_KEY?.trim() || undefined;
+const geminiKey = () => process.env.GEMINI_API_KEY?.trim() || undefined;
+const groqKey = () => process.env.GROQ_API_KEY?.trim() || undefined;
+export const askKey = () => geminiKey() ?? groqKey();
 
 const URL_ = "https://generativelanguage.googleapis.com/v1beta/interactions";
 /**
@@ -18,7 +21,7 @@ export const MODELS = [
   "gemini-3.1-flash-lite",
 ];
 const TIMEOUT = 6_000; // for one model
-const DEADLINE = 25_000; // for the whole chain
+const DEADLINE = 18_000; // for the whole Gemini chain, which leaves time for Groq
 const REST = 5 * 60_000; // how long a model that just failed goes to the back of the line
 
 const resting = new Map<string, number>();
@@ -43,7 +46,7 @@ export type Heard = {
 };
 
 const FIELDS: Record<keyof Heard, string> = {
-  heard: "The passenger's words as written or spoken, in their own language and script",
+  heard: "The passenger's words as written or spoken, all in the script of their own language, station names included (for Hindi, everything in Devanagari). Never mix two scripts within a word",
   from: "Station or town they start from, in English spelling. Empty if not said",
   fromCode: "Indian Railways code of that station, only if certain. Otherwise empty",
   to: "Station or town they want to reach, in English spelling. Empty if not said",
@@ -90,7 +93,12 @@ export function readReply(body: unknown): Heard {
     .flatMap((step) => step.content ?? [])
     .map((part) => (part.type === "text" ? (part.text ?? "") : ""))
     .join("");
-  const data = JSON.parse(text) as Record<string, unknown>;
+  return fieldsFrom(text);
+}
+
+/** Every field a short string, whatever the model sent. */
+function fieldsFrom(json: string): Heard {
+  const data = JSON.parse(json) as Record<string, unknown>;
   return Object.fromEntries(
     Object.keys(FIELDS).map((name) => {
       const value = data[name];
@@ -127,7 +135,7 @@ export async function askGemini(words: Words, today: string, now: string): Promi
     try {
       const res = await fetch(URL_, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": askKey()! },
+        headers: { "Content-Type": "application/json", "x-goog-api-key": geminiKey()! },
         body: JSON.stringify(requestBody(words, today, now, model)),
         signal: AbortSignal.any([deadline, AbortSignal.timeout(TIMEOUT)]),
         cache: "no-store",
@@ -144,4 +152,80 @@ export async function askGemini(words: Words, today: string, now: string): Promi
   }
   // A reply can quote the passenger, so only its status is ever reported.
   throw new Error(`Gemini answered ${problem}`);
+}
+
+const GROQ = "https://api.groq.com/openai/v1";
+export const GROQ_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"];
+const WHISPER = "whisper-large-v3";
+
+const groqFetch = async (path: string, body: BodyInit, json: boolean) => {
+  const res = await fetch(`${GROQ}${path}`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${groqKey()!}`,
+      ...(json && { "Content-Type": "application/json" }),
+    },
+    body,
+    signal: AbortSignal.timeout(TIMEOUT),
+    cache: "no-store",
+  });
+  // A reply can quote the passenger, so only its status is ever reported.
+  if (!res.ok) throw new Error(`Groq answered ${res.status}`);
+  return res.json();
+};
+
+/** Groq's chat models read text only, so speech is written down by Whisper first. */
+async function transcribe({ audio, mime }: { audio: string; mime: string }) {
+  const form = new FormData();
+  const type = mime.split("/")[1];
+  form.set("file", new Blob([Buffer.from(audio, "base64")], { type: mime }), `speech.${type === "mpeg" ? "mp3" : type}`);
+  form.set("model", WHISPER);
+  const { text } = (await groqFetch("/audio/transcriptions", form, false)) as { text?: string };
+  if (!text?.trim()) throw new Error("Groq heard nothing");
+  return text.trim().slice(0, 300);
+}
+
+export async function askGroq(words: Words, today: string, now: string): Promise<Heard> {
+  const text = "text" in words ? words.text : await transcribe(words);
+  let problem: unknown;
+  for (const model of GROQ_MODELS) {
+    try {
+      const reply = (await groqFetch(
+        "/chat/completions",
+        JSON.stringify({
+          model,
+          reasoning_effort: "low",
+          messages: [
+            { role: "system", content: instruction(today, now) },
+            { role: "user", content: `The passenger wrote:\n${text}` },
+          ],
+          response_format: {
+            type: "json_schema",
+            json_schema: { name: "trip", strict: true, schema: { ...SCHEMA, additionalProperties: false } },
+          },
+        }),
+        true,
+      )) as { choices?: { message?: { content?: string } }[] };
+      const said = fieldsFrom(reply.choices?.[0]?.message?.content ?? "");
+      // What was heard is Whisper's writing, not the chat model's copy of it.
+      return { ...said, heard: text };
+    } catch (error) {
+      problem = error;
+    }
+  }
+  throw problem;
+}
+
+/** Gemini first, then Groq: whichever of the two has a key. */
+export async function ask(words: Words, today: string, now: string): Promise<Heard> {
+  let problem: unknown = new Error("No assistant is set up");
+  for (const [key, read] of [[geminiKey(), askGemini], [groqKey(), askGroq]] as const) {
+    if (!key) continue;
+    try {
+      return await read(words, today, now);
+    } catch (error) {
+      problem = error;
+    }
+  }
+  throw problem;
 }

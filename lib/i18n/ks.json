@@ -197,5 +197,5 @@
 "We could not read a trip from that. Say where you are and where you are going.": "اَمہِ سۭتۍ توٚگ نہٕ سفر سَمجُن۔ ؤنِو تۄہۍ کَتہِ چھِو تہٕ کوٚت گژھُن چھُ۔",
 "The assistant is not available. Fill in the form below.": "مَدَدگار چھُ نہٕ وُنۍ دٔستیاب۔ بۄنہٕ کُن فارم بَرِو۔",
 "Allow the microphone to speak your trip.": "بولِتھ سفر وَننہٕ خٲطرٕ دِیِو مایکروفونَس اِجازت۔",
-"Your words are sent to Google Gemini to read your trip. Nextrak does not save them.": "تُہنٛد سفر سَمجنہٕ خٲطرٕ چھِ تُہنٛدۍ لَفظ Google Gemini-یَس سوزنہٕ یِوان۔ Nextrak چھُ نہٕ تِم محفوٗظ تھاوان۔"
+"Your words are sent to Google Gemini or Groq to read your trip. Nextrak does not save them.": "تُہنٛد سفر سَمجنہٕ خٲطرٕ چھِ تُہنٛدۍ لَفظ Google Gemini / Groq-یَس سوزنہٕ یِوان۔ Nextrak چھُ نہٕ تِم محفوٗظ تھاوان۔"
 }

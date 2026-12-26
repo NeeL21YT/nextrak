@@ -38,7 +38,7 @@ The day isn't over. It just needs a new route.
 
 ## Features
 
-- **Tell us what happened:** type or speak in your own language, and Google Gemini fills in the trip for you to check.
+- **Tell us what happened:** type or speak in your own language, and AI (Google Gemini, with Groq as backup) fills in the trip for you to check.
 - **A clear verdict** on your train: Safe, Tight or Missed.
 - **Backup routes:** direct trains, one change at a junction, road then train, or road all the way.
 - **Running-late slider** that shows what a delay costs you.
@@ -175,13 +175,13 @@ Over a limit, a route replies `429` with a `Retry-After` header. Counts are held
 
 ### How the AI is used
 
-Gemini only reads what the passenger said. It returns a station from and to, and a train number, date and time if they were mentioned, as JSON in a fixed shape. It never supplies trains or timings: verdicts and routes come from the timetable and the rules above.
+The model only reads what the passenger said. It returns a station from and to, and a train number, date and time if they were mentioned, as JSON in a fixed shape. It never supplies trains or timings: verdicts and routes come from the timetable and the rules above.
 
 - Station names are matched against the app’s own list, so a made-up station is dropped.
 - A train number is kept only if the passenger said it.
 - Nothing is searched until the passenger checks the form and taps **Find my options**.
 
-The models are tried from best to lite (`gemini-helium`, `gemini-3.8-flash`, `gemini-3.6-flash`, `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite`), so a full or slow one hands over to the next, and waits at the back of the line for a few minutes. See [`lib/ask.ts`](lib/ask.ts).
+The models are tried from best to lite (`gemini-helium`, `gemini-3.8-flash`, `gemini-3.6-flash`, `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite`), so a full or slow one hands over to the next, and waits at the back of the line for a few minutes. If Gemini cannot answer at all, Groq takes over: `whisper-large-v3` writes down speech, and `openai/gpt-oss-120b` or `openai/gpt-oss-20b` reads it. See [`lib/ask.ts`](lib/ask.ts).
 
 ### Translations
 
@@ -191,7 +191,7 @@ The English sentence is the key, so English needs no file. Each other language i
 
 Nextrak asks for your location only when you tap a button that needs it, and does not save it. To measure a drive, it is sent to the OSRM map service. To find your nearest station, it is sent to Nextrak in the request body, never in the address. Settings and recent trips stay in your browser.
 
-What you type or say in **Tell us what happened** is sent to Google Gemini. Nextrak does not save it and asks Gemini not to store it, but on Gemini’s free tier Google may use it to improve its products.
+What you type or say in **Tell us what happened** is sent to Google Gemini, or to Groq when Gemini cannot answer. Nextrak does not save it and asks Gemini not to store it, but on Gemini’s free tier Google may use it to improve its products.
 
 ## Run it
 
@@ -222,6 +222,7 @@ All keys are optional. Without a train data key, Nextrak shows sample trains.
 | `RAILCORE_BASE_URL` | RailCore address (the default is in `.env.example`) |
 | `IRCTC_API_KEY` | Ticket prices |
 | `GEMINI_API_KEY` | Tell us what happened ([get one](https://aistudio.google.com/apikey)) |
+| `GROQ_API_KEY` | Backup for it ([get one](https://console.groq.com/keys)) |
 
 `.env.local` is ignored by Git. On Vercel, add the same variables in the project's environment settings.
 

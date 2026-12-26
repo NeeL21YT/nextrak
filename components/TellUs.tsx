@@ -162,7 +162,7 @@ export function TellUs({ onTold }: { onTold: (told: Told) => void }) {
         )}
       </div>
       <p className="mt-2 text-xs">
-        {t("Your words are sent to Google Gemini to read your trip. Nextrak does not save them.")}
+        {t("Your words are sent to Google Gemini or Groq to read your trip. Nextrak does not save them.")}
       </p>
     </section>
   );

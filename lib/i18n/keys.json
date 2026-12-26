@@ -197,5 +197,5 @@
  "We could not read a trip from that. Say where you are and where you are going.",
  "The assistant is not available. Fill in the form below.",
  "Allow the microphone to speak your trip.",
- "Your words are sent to Google Gemini to read your trip. Nextrak does not save them."
+ "Your words are sent to Google Gemini or Groq to read your trip. Nextrak does not save them."
 ]

@@ -197,5 +197,5 @@
 "We could not read a trip from that. Say where you are and where you are going.": "बेनिफ्राय दावबायनाय मिथिनो हायाखै। नोंथाङा बबेयाव दङ आरो बबेसिम थांनो बुं।",
 "The assistant is not available. Fill in the form below.": "हेफाजाबगिरिया दा मोननो हाया। गाहायनि फर्मखौ आबुं खालाम।",
 "Allow the microphone to speak your trip.": "रायनायजों दावबायनाय बुंनो माइक्रोफ'ननि गनायथि हो।",
-"Your words are sent to Google Gemini to read your trip. Nextrak does not save them.": "नोंथांनि दावबायनाय बुजिनो बाथ्राखौ Google Gemini-आव दैथायहरो। Nextrak-आ बेखौ दोनथुमा।"
+"Your words are sent to Google Gemini or Groq to read your trip. Nextrak does not save them.": "नोंथांनि दावबायनाय बुजिनो बाथ्राखौ Google Gemini / Groq-आव दैथायहरो। Nextrak-आ बेखौ दोनथुमा।"
 }
