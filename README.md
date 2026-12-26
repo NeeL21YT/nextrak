@@ -12,6 +12,30 @@
 
 Nextrak tells you whether you can still catch your train, and if not, which trains or roads will get you to your destination.
 
+## The story
+
+**7 AM, without you.**
+
+You're home in Udalguri. Your exam in Guwahati is **tomorrow**, so you have to get there **today**.
+
+The alarm rang at 6. You remember thinking, "Five more minutes."
+
+You open your eyes. The room is far too bright. Your phone says **9:00 AM**.
+
+The 15816 Intercity to Guwahati left at **7:00**.
+
+From the kitchen, Ma asks, "Weren't you supposed to be gone?" Your admit card is on the table, your bag is half packed, and waiting for tomorrow is not an option.
+
+You open **Nextrak**.
+
+*From Udalguri. To Guwahati. Train 15816.*
+
+It doesn't sugarcoat it: **MISSED**. But it doesn't stop there. It shows the trains you can still catch, where to change, and how long the road takes. You pick a plan that gets you there today, and send it to the friend waiting in Guwahati:
+
+*"Missed it. Still reaching tonight."*
+
+The day isn't over. It just needs a new route.
+
 ## Features
 
 - **A clear verdict** on your train: Safe, Tight or Missed.
