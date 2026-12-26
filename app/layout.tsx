@@ -66,7 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </header>
         <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-6">{children}</main>
         <footer className="mx-auto w-full max-w-2xl px-4 pb-8 pt-4 text-sm">
-          <Trans text="Hackathon demo. Not affiliated with Indian Railways. No booking or ticketing." />
+          <Trans text="Not affiliated with Indian Railways. No booking or ticketing." />
           <span className="mt-1 block">
             <Trans
               text="Station list: {wikipedia}, {license}. More stations and locations © {osm}."
