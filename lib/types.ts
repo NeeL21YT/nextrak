@@ -42,7 +42,8 @@ export type TripData = {
   updatedAt: string; // ISO date-time
   notice?: string; // e.g. "Live data unavailable. Showing sample times."
   names?: Record<string, string>; // names for the searched station codes
-  road?: { toDestination?: RoadLeg; toJunction?: RoadLeg }; // from `from`
+  // Driving from `from`. `junction` is where `toJunction` leads.
+  road?: { toDestination?: RoadLeg; toJunction?: RoadLeg; junction?: string };
 };
 
 export type RouteOption = {

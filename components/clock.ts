@@ -51,7 +51,7 @@ export function useTimes() {
   const hour12 = useHour12();
   return {
     timeIST: (ms: number) => timeIST(ms, hour12),
-    stampIST: (iso: string) => stampIST(iso, hour12),
+    stampIST: (iso: string, locale?: string) => stampIST(iso, hour12, locale),
   };
 }
 

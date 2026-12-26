@@ -1,8 +1,34 @@
 import { getTripData } from "../../../lib/railradar";
 import { roadLeg } from "../../../lib/road-data";
-import { nearJunction, stationNames } from "../../../lib/station-data";
+import {
+  junctionsBetween,
+  nearJunction,
+  stationNames,
+  stationPoint,
+} from "../../../lib/station-data";
+import { straightLineKm } from "../../../lib/geo";
 import { ALTERNATES, JUNCTION, searchesJunction } from "../../../lib/stations";
-import type { TripQuery } from "../../../lib/types";
+import type { Leg, TripQuery } from "../../../lib/types";
+
+/** Driving to a junction farther than this, then taking a train, is not worth listing. */
+const MAX_DRIVE_TO_JUNCTION_KM = 150;
+
+/** The junction closest to `from` that has trains onward, if one is within reach. */
+async function roadJunction(from: string, legs: Leg[], local: string | undefined) {
+  if (local) return local;
+  const codes = [...new Set(legs.map((leg) => leg.from))];
+  const start = await stationPoint(from);
+  if (!start) return undefined;
+  const reachable = await Promise.all(
+    codes.map(async (code) => {
+      const at = await stationPoint(code);
+      return { code, km: at ? straightLineKm(start, at) : Infinity };
+    }),
+  );
+  return reachable
+    .filter((j) => j.km <= MAX_DRIVE_TO_JUNCTION_KM)
+    .sort((a, b) => a.km - b.km)[0]?.code;
+}
 
 // Strict patterns: these values end up in upstream URLs.
 const RULES: [keyof TripQuery, RegExp, string][] = [
@@ -33,15 +59,24 @@ export async function GET(request: Request) {
 
   const searchChanges =
     searchesJunction(query.from, query.to) || (await nearJunction(query.from, query.to));
-  const viaJunction =
+  const local =
     searchChanges &&
     query.from !== JUNCTION &&
-    !(ALTERNATES[query.to] ?? [query.to]).includes(JUNCTION);
-  const [data, names, toDestination, toJunction] = await Promise.all([
-    getTripData(query, searchChanges),
-    stationNames([query.from, query.to]),
+    !(ALTERNATES[query.to] ?? [query.to]).includes(JUNCTION)
+      ? JUNCTION
+      : undefined;
+  const changes = { local, others: await junctionsBetween(query.from, query.to) };
+  const [data, toDestination] = await Promise.all([
+    getTripData(query, changes),
     roadLeg(query.from, query.to),
-    viaJunction ? roadLeg(query.from, JUNCTION) : undefined,
   ]);
-  return Response.json({ ...data, names, road: { toDestination, toJunction } });
+  const junction = await roadJunction(query.from, data.fromJunction, local);
+  const toJunction = junction ? await roadLeg(query.from, junction) : undefined;
+  const names = stationNames([
+    query.from,
+    query.to,
+    ...data.toJunction.map((leg) => leg.to),
+    ...(junction ? [junction] : []),
+  ]);
+  return Response.json({ ...data, names, road: { toDestination, toJunction, junction } });
 }

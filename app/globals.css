@@ -5,6 +5,7 @@
   --color-ink: #17150f;
   --color-safe: #127a45;
   --color-missed: #c62f24;
+  --color-paper: #ffffff; /* the page behind everything */
 }
 
 @theme inline {
@@ -16,14 +17,62 @@
   color-scheme: light;
 }
 
+/*
+ * Dark mode swaps ink and paper, kept soft: off-white on black glares. Text is
+ * dimmed, and frames and tear lines are dimmer still.
+ */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-ink: #cfcbc0;
+  --color-paper: #1b1a17;
+  --color-line: #6c685e;
+  --color-signboard: #d6ac25;
+  --color-safe: #1b6b45;
+  --color-missed: #a8362d;
+}
+
+:root[data-theme="dark"] .border-ink {
+  border-color: var(--color-line);
+}
+
+/* A signboard stays yellow with dark lettering, and what sits on it stays light. */
+:root[data-theme="dark"] .bg-signboard {
+  color-scheme: light;
+  --color-ink: #17150f;
+  --color-paper: #e9e6dc;
+  --color-line: #17150f;
+  color: var(--color-ink);
+}
+
+/* Green and red lettering needs to be lighter on a dark page. */
+:root[data-theme="dark"] .text-safe {
+  color: #6cbf93;
+}
+
+:root[data-theme="dark"] .text-missed {
+  color: #e08a80;
+}
+
 body {
-  background: #ffffff;
+  background: var(--color-paper);
   color: var(--color-ink);
 }
 
 :focus-visible {
   outline: 3px solid var(--color-ink);
   outline-offset: 2px;
+}
+
+/*
+ * Other scripts: spaced-out letters break joined writing, and tight lines clip
+ * the marks above and below.
+ */
+:root:not([lang^="en"]) * {
+  letter-spacing: normal !important;
+}
+
+:root:not([lang^="en"]) .leading-none {
+  line-height: 1.35;
 }
 
 /* A piece of track: two rails over evenly spaced sleepers. */

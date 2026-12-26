@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { TrainChoice } from "@/lib/railradar";
 import { matchTrains } from "@/lib/train-search";
 import { useTimes } from "./clock";
+import { useT } from "./language";
 
 const FULL_NUMBER = /^\d{5}$/;
 const PICK_ONE = "Pick a train from the list, or clear this box.";
@@ -34,6 +35,7 @@ export function TrainPicker({
   date: string;
 }) {
   const { timeIST } = useTimes();
+  const { t } = useT();
   const [typed, setTyped] = useState<string | null>(null); // null: showing `value`
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -61,8 +63,8 @@ export function TrainPicker({
   // Derived from what is in the box, so picking a train always clears it.
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    input.current?.setCustomValidity(stray ? PICK_ONE : "");
-  }, [stray]);
+    input.current?.setCustomValidity(stray ? t(PICK_ONE) : "");
+  }, [stray, t]);
 
   useEffect(() => {
     if (!open || !key || current) return;
@@ -104,7 +106,7 @@ export function TrainPicker({
   return (
     <div className="relative min-w-0 sm:col-span-2">
       <label className="mb-1 block text-sm font-semibold" htmlFor="train">
-        Train name or number <span className="font-normal">(optional)</span>
+        {t("Train name or number")} <span className="font-normal">{t("(optional)")}</span>
       </label>
       <input type="hidden" name="train" value={value} />
       <input
@@ -120,8 +122,8 @@ export function TrainPicker({
         aria-invalid={unmatched || undefined}
         aria-describedby={unmatched ? "train-unmatched" : undefined}
         autoComplete="off"
-        placeholder="e.g. Intercity, or 5 digits"
-        className="block h-12 w-full min-w-0 rounded-md border-2 border-ink bg-white px-3 font-display text-2xl font-semibold text-ink"
+        placeholder={t("e.g. Intercity, or 5 digits")}
+        className="block h-12 w-full min-w-0 rounded-md border-2 border-ink bg-paper px-3 font-display text-2xl font-semibold text-ink"
         value={typed ?? (chosen ? `${chosen.no} ${chosen.name}` : value)}
         onFocus={(event) => {
           setOpen(true);
@@ -164,14 +166,14 @@ export function TrainPicker({
       />
       {unmatched && (
         <p id="train-unmatched" role="alert" className="mt-1 text-sm font-semibold">
-          {PICK_ONE}
+          {t(PICK_ONE)}
         </p>
       )}
       {open && (
-        <div className="absolute inset-x-0 top-full z-10 mt-1 max-h-72 overflow-y-auto rounded-md border-2 border-ink bg-white text-ink">
+        <div className="absolute inset-x-0 top-full z-10 mt-1 max-h-72 overflow-y-auto rounded-md border-2 border-ink bg-paper text-ink">
           {(!shown.length || needsEnds || noMatch) && (
             <p role="status" className="px-3 py-2 text-sm">
-              {!key
+              {t(!key
                 ? "Choose From and To to search by name. A 5-digit number works now."
                 : !current
                   ? "Finding trains…"
@@ -181,10 +183,10 @@ export function TrainPicker({
                       ? "Checking where these trains start…"
                       : noMatch
                         ? "No match. These trains run between your stations on this date:"
-                        : "No train runs between these stations on this date."}
+                        : "No train runs between these stations on this date.")}
             </p>
           )}
-          <ul id="train-options" role="listbox" aria-label="Trains">
+          <ul id="train-options" role="listbox" aria-label={t("Trains")}>
             {shown.map((train, i) => (
               <li
                 key={train.no}
@@ -210,7 +212,7 @@ export function TrainPicker({
             ))}
           </ul>
           {current?.sample && shown.length > 0 && (
-            <p className="border-t border-ink px-3 py-2 text-sm">Sample trains, made up.</p>
+            <p className="border-t border-ink px-3 py-2 text-sm">{t("Sample trains, made up.")}</p>
           )}
         </div>
       )}

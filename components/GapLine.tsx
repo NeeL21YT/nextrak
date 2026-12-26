@@ -2,6 +2,7 @@ import { stationName } from "@/lib/stations";
 import type { Leg, Verdict } from "@/lib/types";
 import { useNow, useTimes } from "./clock";
 import { departureState, duration, expected, otherDay } from "./format";
+import { useT } from "./language";
 
 const GAP_STYLE: Record<Verdict, string> = {
   safe: "border-2 border-dashed border-safe bg-safe/10",
@@ -24,15 +25,16 @@ type Props = {
 
 export function GapLine({ leg, readyAt, bufferMin, verdict, scaleMin, date }: Props) {
   const { timeIST } = useTimes();
+  const { t } = useT();
   const departs = expected(leg.dep, leg.delayMin);
   const state = departureState(leg.departed, departs, useNow());
   const share = Math.min(1, Math.max(0, bufferMin) / Math.max(scaleMin, 60));
   const headline =
     bufferMin > 0
-      ? `${duration(bufferMin)} gap`
+      ? t("{time} gap", { time: duration(bufferMin, t) })
       : bufferMin < 0
-        ? `${duration(bufferMin)} too late`
-        : "No gap left";
+        ? t("{time} too late", { time: duration(bufferMin, t) })
+        : t("No gap left");
 
   return (
     <figure className="m-0">
@@ -43,9 +45,19 @@ export function GapLine({ leg, readyAt, bufferMin, verdict, scaleMin, date }: Pr
       >
         {headline}
         <span className="sr-only">
-          . You reach {stationName(leg.from)} at {timeIST(readyAt)}. Train {leg.no}{" "}
-          {{ left: "left", due: "was due to leave", expected: "is expected to leave" }[state]} at{" "}
-          {timeIST(departs)}.
+          .{" "}
+          {t("You reach {station} at {time}.", {
+            station: stationName(leg.from),
+            time: timeIST(readyAt),
+          })}{" "}
+          {t(
+            {
+              left: "Train {train} left at {time}.",
+              due: "Train {train} was due to leave at {time}.",
+              expected: "Train {train} is expected to leave at {time}.",
+            }[state],
+            { train: leg.no, time: timeIST(departs) },
+          )}
         </span>
       </figcaption>
 
@@ -59,9 +71,9 @@ export function GapLine({ leg, readyAt, bufferMin, verdict, scaleMin, date }: Pr
       </div>
 
       <div aria-hidden="true" className="mt-2 flex items-start justify-between gap-4">
-        <Point title="You arrive" ms={readyAt} date={date} />
+        <Point title={t("You arrive")} ms={readyAt} date={date} />
         <Point
-          title={{ left: "Train left", due: "Train was due", expected: "Train leaves" }[state]}
+          title={t({ left: "Train left", due: "Train was due", expected: "Train leaves" }[state])}
           ms={departs} date={date} end />
       </div>
     </figure>
@@ -80,9 +92,10 @@ function Point({
   end?: boolean;
 }) {
   const { timeIST } = useTimes();
-  const other = otherDay(ms, date);
+  const { locale } = useT();
+  const other = otherDay(ms, date, locale);
   return (
-    <p className={end ? "text-right" : ""}>
+    <p className={end ? "text-end" : ""}>
       <span className="block text-sm">{title}</span>
       <span className="font-display text-3xl font-bold tabular-nums">{timeIST(ms)}</span>
       {other && <span className="block text-sm">{other}</span>}

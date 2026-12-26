@@ -17,6 +17,19 @@ const BASE_URL = "https://api.railradar.in/v1";
 const TIMEOUT_MS = 12000;
 /** Upper bound on live-status requests per search, to protect the monthly quota. */
 export const MAX_LIVE_LOOKUPS = 6;
+/** With this many direct trains to choose from, no other junction is searched. */
+const ENOUGH_DIRECT = 3;
+
+/** Where to look for a change of trains. */
+export type Changes = {
+  local?: string; // always searched
+  others: string[]; // searched, best first, only when direct trains are short
+};
+
+const defaultChanges = ({ from, to }: TripQuery): Changes => ({
+  local: searchesJunction(from, to) ? JUNCTION : undefined,
+  others: [],
+});
 
 export const FALLBACK_NOTICE = "Live data unavailable. Showing sample times.";
 export const PARTIAL_NOTICE =
@@ -153,12 +166,11 @@ type Run = { leg: Leg; startDate: string };
 
 async function liveTripData(
   query: TripQuery,
-  searchChanges: boolean,
+  changes: Changes,
   useRailCore = false,
 ): Promise<TripData> {
   const { from, to, date, at, train } = query;
   const destinations = ALTERNATES[to] ?? [to];
-  const viaJunction = searchChanges && from !== JUNCTION && !destinations.includes(JUNCTION);
   const fetched: string[] = [];
 
   /** Legs for one station pair on one boarding date, running days applied. */
@@ -203,24 +215,62 @@ async function liveTripData(
   }
 
   const firstDates = at >= "21:00" ? [date, addDays(date, 1)] : [date];
-  const [direct, toJunction, sameDayFromJunction] = await Promise.all([
-    toAny(from, destinations, firstDates),
-    viaJunction ? toAny(from, [JUNCTION], firstDates) : [],
-    viaJunction ? toAny(JUNCTION, destinations, [date]) : [],
-  ]);
-
   const readyAt = Date.parse(istDateTime(date, at));
   const gap = MIN_RECOMMENDED_BUFFER * 60000;
-  const connects = (x: Run, y: Run) => Date.parse(y.leg.dep) - Date.parse(x.leg.arr) >= gap;
-  // Ask for tomorrow's connections only if some first train has none today.
-  const stranded = toJunction.some(
-    (x) =>
-      Date.parse(x.leg.dep) >= readyAt &&
-      !sameDayFromJunction.some((y) => connects(x, y)),
+  const connects = (x: Run, y: Run) =>
+    x.leg.no !== y.leg.no && Date.parse(y.leg.dep) - Date.parse(x.leg.arr) >= gap;
+
+  const usable = (junction: string) => junction !== from && !destinations.includes(junction);
+
+  /** The trains into and out of one junction. */
+  async function via(junction: string) {
+    const [toIt, sameDay] = await Promise.all([
+      toAny(from, [junction], firstDates),
+      toAny(junction, destinations, [date]),
+    ]);
+    // Ask for one more day of connections only if some first train has none yet.
+    const stranded = toIt
+      .filter((x) => Date.parse(x.leg.dep) >= readyAt && !sameDay.some((y) => connects(x, y)))
+      .sort((a, b) => Date.parse(a.leg.arr) - Date.parse(b.leg.arr))[0];
+    const arrives = stranded?.leg.arr.slice(0, 10);
+    const later = arrives
+      ? await toAny(junction, destinations, [arrives > date ? arrives : addDays(date, 1)])
+      : [];
+    const fromIt = [...sameDay, ...later];
+    const works = toIt.some(
+      (x) => Date.parse(x.leg.dep) >= readyAt + gap && fromIt.some((y) => connects(x, y)),
+    );
+    return { toIt, fromIt, works };
+  }
+
+  /** A junction found by distance is a bonus: its failure keeps everything else. */
+  const tryVia = (junction: string) =>
+    via(junction).catch((error: unknown) => {
+      console.warn(error instanceof Error ? error.message : "Junction search failed");
+      return { toIt: [] as Run[], fromIt: [] as Run[], works: false };
+    });
+
+  const local = changes.local && usable(changes.local) ? changes.local : undefined;
+  const [direct, home] = await Promise.all([
+    toAny(from, destinations, firstDates),
+    local ? via(local) : undefined,
+  ]);
+
+  const found = home ? [home] : [];
+  const catchable = direct.filter(
+    (r) => r.leg.no !== train && Date.parse(r.leg.dep) >= readyAt + gap,
   );
-  const fromJunction = stranded
-    ? [...sameDayFromJunction, ...(await toAny(JUNCTION, destinations, [addDays(date, 1)]))]
-    : sameDayFromJunction;
+  if (catchable.length < ENOUGH_DIRECT && !home?.works) {
+    const others = changes.others.filter((j) => j !== local && usable(j));
+    // Two at once, then a third only if neither connects, to spare the quota.
+    for (const batch of [others.slice(0, 2), others.slice(2, 3)]) {
+      const results = await Promise.all(batch.map(tryVia));
+      found.push(...results);
+      if (results.some((r) => r.works)) break;
+    }
+  }
+  const toJunction = found.flatMap((r) => r.toIt);
+  const fromJunction = found.flatMap((r) => r.fromIt);
 
   const original = direct.find(
     (r) => r.leg.no === train && r.leg.to === to && r.leg.dep.startsWith(date),
@@ -235,7 +285,11 @@ async function liveTripData(
   const nextDirect = soonest(direct, readyAt, 3);
   const nextTo = soonest(toJunction, readyAt, 2);
   const nextFrom = nextTo.length
-    ? soonest(fromJunction, Date.parse(nextTo[0].leg.arr) + gap, 3)
+    ? soonest(
+        fromJunction.filter((r) => r.leg.from === nextTo[0].leg.to),
+        Date.parse(nextTo[0].leg.arr) + gap,
+        3,
+      )
     : [];
   const wanted = [original, ...[0, 1, 2].flatMap((i) => [nextDirect[i], nextTo[i], nextFrom[i]])];
 
@@ -291,7 +345,7 @@ async function liveTripData(
 /** Live data when possible, otherwise the sample timetable. Never throws for API trouble. */
 export async function getTripData(
   query: TripQuery,
-  searchChanges = searchesJunction(query.from, query.to),
+  changes: Changes = defaultChanges(query),
 ): Promise<TripData> {
   const providers = [
     { name: "RailRadar", ready: !!process.env.RAILRADAR_API_KEY?.trim(), railCore: false },
@@ -300,7 +354,7 @@ export async function getTripData(
   for (const { name, ready, railCore } of providers) {
     if (!ready) continue;
     try {
-      return await liveTripData(query, searchChanges, railCore);
+      return await liveTripData(query, changes, railCore);
     } catch (error) {
       const reason = error instanceof Error ? error.message : "unknown error";
       console.warn(`${name} unavailable. ${reason}`);

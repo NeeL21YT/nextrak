@@ -53,6 +53,9 @@ function routesFrom(data: TripData, readyAt: number): RouteOption[] {
       ({ legs: [d] }) => (d.no === x.no || d.no === y.no) && arrives(d) <= arrives(y),
     );
 
+  // A first train may offer a change at more than one junction.
+  const taken = new Set<string>();
+
   // Only the best connection for each first train, so the three slots stay distinct.
   const split: RouteOption[] = data.toJunction
     .filter(boardable)
@@ -80,7 +83,13 @@ function routesFrom(data: TripData, readyAt: number): RouteOption[] {
         .sort(byArrival)
         .slice(0, 1);
     })
-    .sort(byArrival);
+    .sort(byArrival)
+    .filter(({ legs: [x] }) => {
+      const id = `${x.no}@${x.dep}`;
+      if (taken.has(id)) return false;
+      taken.add(id);
+      return true;
+    });
 
   const shownDirect = direct.slice(0, split.length ? MAX_DIRECT_WITH_SPLIT : MAX_ROUTES);
   return [...shownDirect, ...split.slice(0, MAX_ROUTES - shownDirect.length)];
@@ -124,10 +133,12 @@ function roadOptions(
   const options: RoadOption[] = [];
 
   if (road?.toJunction) {
+    const { junction } = road;
+    const onward = fromJunction.filter((y) => !junction || y.from === junction);
     const drive = road.toJunction.minutes * 60000;
     const junctionAt = readyAt + drive;
     const firstAfter = (at: number) =>
-      fromJunction
+      onward
         .filter(
           (y) =>
             y.no !== query.train && bufferMinutes(at, departs(y)) >= MIN_RECOMMENDED_BUFFER,

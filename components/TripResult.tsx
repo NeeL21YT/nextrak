@@ -10,8 +10,12 @@ import { DelaySlider } from "./DelaySlider";
 import { useNow, useTimes } from "./clock";
 import { dateLabel, departureState, duration, expected, trainDelay } from "./format";
 import { GapLine } from "./GapLine";
+import { LeaveBy } from "./LeaveBy";
+import { rememberTrip } from "./recent";
+import { useT } from "./language";
 import { RoadOptions } from "./RoadOptions";
 import { RouteList } from "./RouteList";
+import { rich } from "./Trans";
 import { VERDICT_STYLE, VERDICT_WORD } from "./VerdictBadge";
 
 const KEYS = ["from", "to", "train", "date", "at"] as const;
@@ -67,6 +71,8 @@ function Trip({ query, search }: { query: TripQuery; search: string }) {
         const body = await response.json();
         if (response.ok) {
           addStationNames((body as TripData).names);
+          const { from, to, train } = (body as TripData).query;
+          rememberTrip({ from, to, train, fromName: stationName(from), toName: stationName(to) });
           next = { data: body as TripData };
         } else if (response.status === 400 && typeof body.error === "string") {
           next = { error: body.error, retry: false };
@@ -99,6 +105,7 @@ function Trip({ query, search }: { query: TripQuery; search: string }) {
 
 function Plan({ data, query }: { data: TripData; query: TripQuery }) {
   const { stampIST } = useTimes();
+  const { t, locale } = useT();
   const [delayMin, setDelayMin] = useState(0);
   const plan = useMemo(() => planTrip(data, delayMin), [data, delayMin]);
   const { original, routes, road, readyAt } = plan;
@@ -114,19 +121,19 @@ function Plan({ data, query }: { data: TripData; query: TripQuery }) {
     <div className="space-y-6">
       <div>
         <h1 className="font-display text-4xl font-bold leading-none">
-          {stationName(query.from)} to {stationName(query.to)}
+          {t("{from} to {to}", { from: stationName(query.from), to: stationName(query.to) })}
         </h1>
         <div className="flex flex-wrap items-center justify-between gap-x-4">
-          <p>{dateLabel(query.date)}, times in IST</p>
+          <p>{t("{date}, times in IST", { date: dateLabel(query.date, locale) })}</p>
           <Link href="/" className="inline-flex min-h-11 items-center font-semibold underline">
-            Change search
+            {t("Change search")}
           </Link>
         </div>
       </div>
 
       {data.notice && (
         <p role="status" className="rounded-md border-2 border-ink bg-signboard px-3 py-2 font-semibold">
-          {data.notice}
+          {t(data.notice)}
         </p>
       )}
 
@@ -145,14 +152,34 @@ function Plan({ data, query }: { data: TripData; query: TripQuery }) {
         </>
       ) : query.train ? (
         <div className="rounded-xl border-4 border-ink p-4">
-          <h2 className="font-display text-3xl font-bold">Your train was not found</h2>
+          <h2 className="font-display text-3xl font-bold">{t("Your train was not found")}</h2>
           <p className="mt-1">
-            We have no train {query.train} from {stationName(query.from)} to{" "}
-            {stationName(query.to)} on {dateLabel(query.date)}. Check the number and the day it
-            runs, or look at the options below.
+            {t(
+              "We have no train {train} from {from} to {to} on {date}. Check the number and the day it runs, or look at the options below.",
+              {
+                train: query.train,
+                from: stationName(query.from),
+                to: stationName(query.to),
+                date: dateLabel(query.date, locale),
+              },
+            )}
           </p>
         </div>
       ) : null}
+
+      <LeaveBy
+        code={query.from}
+        station={stationName(query.from)}
+        date={query.date}
+        options={[
+          ...(original && original.verdict !== "missed" ? [original.leg] : []),
+          ...routes.filter((route) => route.verdict !== "missed").map((route) => route.legs[0]),
+        ].map((leg) => ({
+          train: `${leg.no} ${leg.name}`,
+          station: stationName(leg.from),
+          departs: expected(leg.dep, leg.delayMin),
+        }))}
+      />
 
       <DelaySlider value={delayMin} onChange={setDelayMin} readyAt={readyAt} />
 
@@ -160,26 +187,37 @@ function Plan({ data, query }: { data: TripData; query: TripQuery }) {
 
       <RoadOptions options={road} query={query} readyAt={readyAt} />
 
+      <a
+        href="tel:139"
+        className="flex min-h-12 items-center justify-center rounded-md border-2 border-ink px-4 font-display text-xl font-bold uppercase tracking-wide"
+      >
+        {t("Call railway helpline 139")}
+      </a>
+
       <div className="border-t-2 border-ink pt-3 text-sm">
         <p className="font-semibold">
-          {sample
-            ? "Source: sample data. These are made-up sample times, not a real timetable."
-            : data.provider === "RailCore"
-              ? "Source: RailCore timetable, without live delays."
-              : "Source: live train data."}
+          {t(
+            sample
+              ? "Source: sample data. These are made-up sample times, not a real timetable."
+              : data.provider === "RailCore"
+                ? "Source: RailCore timetable, without live delays."
+                : "Source: live train data.",
+          )}
         </p>
-        <p>Last updated {stampIST(data.updatedAt)}.</p>
+        <p>{t("Last updated {time}.", { time: stampIST(data.updatedAt, locale) })}</p>
         <p>
-          Check{" "}
-          <a
-            href="https://enquiry.indianrail.gov.in/mntes/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block py-3 font-semibold underline"
-          >
-            NTES (National Train Enquiry System)
-          </a>{" "}
-          before you travel.
+          {rich(t("Check {link} before you travel."), {
+            link: (
+              <a
+                href="https://enquiry.indianrail.gov.in/mntes/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block py-3 font-semibold underline"
+              >
+                NTES (National Train Enquiry System)
+              </a>
+            ),
+          })}
         </p>
       </div>
     </div>
@@ -194,39 +232,56 @@ function OriginalVerdict({
   readyAt: number;
 }) {
   const { timeIST } = useTimes();
+  const { t } = useT();
   const departs = expected(leg.dep, leg.delayMin);
   const state = departureState(leg.departed, departs, useNow());
   const gone = state !== "expected";
-  const leaves = { left: "left", due: "was due to leave", expected: "leaves" }[state];
-  const margin =
+  const margin = t(
     bufferMin < 0
-      ? `It ${leaves} ${duration(bufferMin)} before you get there.`
+      ? {
+          left: "It left {time} before you get there.",
+          due: "It was due to leave {time} before you get there.",
+          expected: "It leaves {time} before you get there.",
+        }[state]
       : verdict === "missed"
-        ? `Only ${duration(bufferMin)} before it ${leaves}. That is not enough to board.`
+        ? {
+            left: "Only {time} before it left. That is not enough to board.",
+            due: "Only {time} before it was due to leave. That is not enough to board.",
+            expected: "Only {time} before it leaves. That is not enough to board.",
+          }[state]
         : gone
-          ? `You would have had ${duration(bufferMin)} to spare.`
-          : `You have ${duration(bufferMin)} to spare.`;
+          ? "You would have had {time} to spare."
+          : "You have {time} to spare.",
+    { time: duration(bufferMin, t) },
+  );
 
   return (
     <div aria-live="polite" className={`rounded-xl border-4 p-4 ${VERDICT_STYLE[verdict]}`}>
       <p className="font-semibold">
-        Your train: {leg.no} {leg.name}
+        {t("Your train: {train}", { train: `${leg.no} ${leg.name}` })}
       </p>
       <h2 className="font-display text-6xl font-bold uppercase leading-none">
-        {VERDICT_WORD[verdict]}
+        {t(VERDICT_WORD[verdict])}
       </h2>
       <p className="mt-2 text-lg">{margin}</p>
       <p>
-        {{ left: "Left", due: "Was due to leave", expected: "Expected to leave" }[state]}{" "}
-        {stationName(leg.from)} at {timeIST(departs)}. You get there at{" "}
-        {timeIST(readyAt)}.
+        {t(
+          {
+            left: "Left {station} at {time}.",
+            due: "Was due to leave {station} at {time}.",
+            expected: "Expected to leave {station} at {time}.",
+          }[state],
+          { station: stationName(leg.from), time: timeIST(departs) },
+        )}{" "}
+        {t("You get there at {time}.", { time: timeIST(readyAt) })}
       </p>
       {leg.delayMin !== 0 && (
         <p className="mt-1 font-semibold">
           {state === "left" && leg.delayMin > 0
-            ? `Left ${duration(leg.delayMin)} late`
-            : trainDelay(leg.delayMin)}
-          . Scheduled {timeIST(Date.parse(leg.dep))}.
+            ? t("Left {delay} late", { delay: duration(leg.delayMin, t) })
+            : trainDelay(leg.delayMin, t)}
+          {" · "}
+          {t("Scheduled {time}", { time: timeIST(Date.parse(leg.dep)) })}
         </p>
       )}
     </div>
@@ -234,20 +289,25 @@ function OriginalVerdict({
 }
 
 function Options({ routes, query }: { routes: TripPlan["routes"]; query: TripQuery }) {
+  const { t } = useT();
   return (
     <section aria-labelledby="options">
       <h2 id="options" className="font-display text-3xl font-bold">
-        How you can still get there
+        {t("How you can still get there")}
       </h2>
       <p className="mb-3 text-sm">
-        {query.train ? "Other trains" : "Trains"} with at least {MIN_RECOMMENDED_BUFFER} minutes to
-        board or change. If the slider makes you too late for one, it moves to the bottom, marked.
+        {t(
+          query.train
+            ? "Other trains with at least {min} minutes to board or change. If the slider makes you too late for one, it moves to the bottom, marked."
+            : "Trains with at least {min} minutes to board or change. If the slider makes you too late for one, it moves to the bottom, marked.",
+          { min: MIN_RECOMMENDED_BUFFER },
+        )}
       </p>
       {routes.length ? (
         <RouteList routes={routes} query={query} />
       ) : (
         <p role="status" className="rounded-xl border-4 border-ink p-4 text-lg font-semibold">
-          No train found for today. Check road options.
+          {t("No train found for today. Check road options.")}
         </p>
       )}
     </section>
@@ -255,9 +315,10 @@ function Options({ routes, query }: { routes: TripPlan["routes"]; query: TripQue
 }
 
 export function TripLoading() {
+  const { t } = useT();
   return (
     <div role="status" className="py-10 text-center">
-      <p className="font-display text-3xl font-bold">Checking trains…</p>
+      <p className="font-display text-3xl font-bold">{t("Checking trains…")}</p>
       <div
         aria-hidden="true"
         className="track mx-auto mt-4 h-8 max-w-xs animate-pulse motion-reduce:animate-none"
@@ -275,18 +336,19 @@ function Problem({
   detail: string;
   onRetry?: () => void;
 }) {
+  const { t } = useT();
   return (
     <div role="alert" className="rounded-xl border-4 border-missed p-4">
-      <h1 className="font-display text-3xl font-bold">{title}</h1>
-      <p className="mt-2 break-words">{detail}</p>
+      <h1 className="font-display text-3xl font-bold">{t(title)}</h1>
+      <p className="mt-2 break-words">{t(detail)}</p>
       <div className="mt-4 flex flex-wrap gap-3">
         {onRetry && (
-          <button type="button" onClick={onRetry} className={`${button} bg-ink text-white`}>
-            Try again
+          <button type="button" onClick={onRetry} className={`${button} bg-ink text-paper`}>
+            {t("Try again")}
           </button>
         )}
         <Link href="/" className={button}>
-          Back to search
+          {t("Back to search")}
         </Link>
       </div>
     </div>

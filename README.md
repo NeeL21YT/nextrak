@@ -6,12 +6,12 @@ Nextrak tells you whether you can still catch your train, and if not, which trai
 
 ## How to use it
 
-1. **Choose your stations.** Type a name or code in **From** and **To**.
+1. **Choose your stations.** Type a name or code in **From** and **To**, or tap **Use my nearest station**.
 2. **Add your train (optional).** Search by name, number or the town it starts from.
 3. **Say when you can reach the station.** Pick the date and time (India time). To work it out from where you are, tap **How far am I from …?**
 4. **Tap Find my options.**
 
-New here? Tap **Try the demo** to fill in a sample trip from Udalguri to Guwahati.
+New here? Tap **Try the demo** to fill in a sample trip from Udalguri to Guwahati. Trips you have searched are listed under **Recent trips**: tap one to search it again.
 
 ## Reading your results
 
@@ -22,11 +22,15 @@ New here? Tap **Try the demo** to fill in a sample trip from Udalguri to Guwahat
 | **Missed** | Less than 15 minutes, or the train has gone |
 
 - **Your train** comes first, with how early or late you will be.
-- **Other trains** include direct services and journeys with one change at Rangiya.
-- **By road** shows the drive to Rangiya for an onward train, or the drive all the way.
+- **The countdown** shows how long you have to reach the station. Tap **Count my drive too** to see when to leave.
+- **Other trains** include direct services and journeys with one change. When direct trains are few, Nextrak looks for a change at junctions along your way.
+- **By road** shows the drive to a nearby junction for an onward train, or the drive all the way.
 - **Running late?** Move the slider to see which options you would still make. Missed ones drop to the bottom.
+- **Someone waiting?** Use **Share picture** or **Share text** to send them your new trains and arrival time.
+- **Add to calendar** saves a reminder for each new train.
+- **Call railway helpline 139** is at the bottom of the results.
 
-Switch between 12-hour and 24-hour time at the top of the page.
+Switch between 12-hour and 24-hour time, or light and dark mode, at the top of the page. The globe button changes the language: English or any of India's 22 official languages.
 
 ## Before you travel
 
@@ -34,7 +38,7 @@ Check your train on [NTES](https://enquiry.indianrail.gov.in/mntes/), the Nation
 
 ## Your location
 
-Nextrak asks for your location only when you tap **How far am I**. It is sent to the OSRM map service to measure the road distance.
+Nextrak asks for your location only when you tap a button that needs it, and does not save it. To measure a drive, it is sent to the OSRM map service. To find your nearest station, it is sent to Nextrak. Recent trips stay in your browser.
 
 ## Run it
 

@@ -6,7 +6,8 @@
  */
 import "server-only";
 import { cacheLife } from "next/cache";
-import { straightLineKm } from "./geo";
+import { straightLineKm, type Point } from "./geo";
+import { JUNCTIONS, pickJunctions } from "./junctions";
 import { request } from "./railradar";
 import coords from "./station-coords.json";
 import { searchStationList, type Station } from "./station-search";
@@ -43,14 +44,38 @@ export function searchStations(query: string) {
 
 export function stationNames(codes: string[]) {
   return Object.fromEntries(
-    ALL.filter((s) => codes.includes(s.code)).map((s) => [s.code, s.name]),
+    codes.flatMap((code) => {
+      // Junctions have a shorter name, and a few are missing from the lists.
+      const name = JUNCTIONS[code] ?? ALL.find((s) => s.code === code)?.name;
+      return name ? [[code, name]] : [];
+    }),
+  );
+}
+
+const saved = coords as unknown as Record<string, [number, number] | undefined>;
+const savedPoint = (code: string): Point | undefined => {
+  const at = saved[code];
+  return at && { lat: at[0], lng: at[1] };
+};
+
+/** Junctions worth a change of trains between two stations, best first. */
+export async function junctionsBetween(from: string, to: string) {
+  const [a, b] = await Promise.all([from, to].map(stationPoint));
+  if (!a || !b) return [];
+  return pickJunctions(
+    a,
+    b,
+    Object.keys(JUNCTIONS).flatMap((code) => {
+      const at = savedPoint(code);
+      return at ? [[code, at] as [string, Point]] : [];
+    }),
   );
 }
 
 /** Coordinates of a station, or null if unknown or unavailable. */
 export async function stationPoint(code: string) {
-  const saved = (coords as unknown as Record<string, [number, number] | undefined>)[code];
-  if (saved) return { lat: saved[0], lng: saved[1] };
+  const known = savedPoint(code);
+  if (known) return known;
   // Only look up real codes, so made-up ones cannot use up the quota.
   if (!ALL.some((s) => s.code === code)) return null;
   try {
@@ -70,4 +95,14 @@ export async function nearJunction(from: string, to: string) {
     !!junction &&
     ends.every((end) => !!end && straightLineKm(junction, end) <= NEAR_JUNCTION_KM)
   );
+}
+
+/** The closest stations to a point, nearest first. */
+export function nearestStations(here: Point, limit = 3) {
+  return ALL.flatMap((station) => {
+    const at = savedPoint(station.code);
+    return at ? [{ ...station, km: straightLineKm(here, at) }] : [];
+  })
+    .sort((a, b) => a.km - b.km)
+    .slice(0, limit);
 }

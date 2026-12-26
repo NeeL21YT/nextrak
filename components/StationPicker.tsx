@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Station } from "@/lib/station-search";
+import { useT } from "./language";
 
 const text = (s: Station) => `${s.name} (${s.code})`;
 
@@ -23,6 +24,7 @@ export function StationPicker({
   const [found, setFound] = useState<{ q: string; stations: Station[] }>();
   const [failed, setFailed] = useState(false);
   const [active, setActive] = useState(0);
+  const { t } = useT();
   const q = typed?.trim() ?? "";
   const options = found && found.q === q ? found.stations : [];
   const listId = `${name}-options`;
@@ -70,8 +72,8 @@ export function StationPicker({
         aria-invalid={invalid || undefined}
         aria-describedby={invalid ? "same-station" : undefined}
         autoComplete="off"
-        placeholder="Station name or code"
-        className="block h-12 w-full min-w-0 rounded-md border-2 border-ink bg-white px-3 font-display text-2xl font-semibold text-ink"
+        placeholder={t("Station name or code")}
+        className="block h-12 w-full min-w-0 rounded-md border-2 border-ink bg-paper px-3 font-display text-2xl font-semibold text-ink"
         // The browser blocks the form until a station has been picked.
         required
         value={typed ?? (value ? text(value) : "")}
@@ -98,8 +100,8 @@ export function StationPicker({
         }}
       />
       {q && (
-        <div className="absolute inset-x-0 top-full z-10 mt-1 max-h-72 overflow-y-auto rounded-md border-2 border-ink bg-white text-ink">
-          <ul id={listId} role="listbox" aria-label={`${title} stations`}>
+        <div className="absolute inset-x-0 top-full z-10 mt-1 max-h-72 overflow-y-auto rounded-md border-2 border-ink bg-paper text-ink">
+          <ul id={listId} role="listbox" aria-label={title}>
             {options.map((station, i) => (
               <li
                 key={station.code}
@@ -120,7 +122,7 @@ export function StationPicker({
           </ul>
           {!options.length && (
             <p role="status" className="px-3 py-2 text-sm">
-              {failed ? "Search is unavailable." : found?.q === q ? "No station found." : "Searching…"}
+              {t(failed ? "Search is unavailable." : found?.q === q ? "No station found." : "Searching…")}
             </p>
           )}
         </div>
