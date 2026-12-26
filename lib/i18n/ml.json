@@ -182,5 +182,6 @@
 "The price is unavailable right now.": "ഇപ്പോൾ നിരക്ക് ലഭ്യമല്ല.",
 "Per person, general quota. The price when you book can differ.": "ഒരാൾക്ക്, ജനറൽ ക്വോട്ട. ബുക്ക് ചെയ്യുമ്പോൾ നിരക്ക് മാറിയേക്കാം.",
 "Unreserved train, so there are no class prices. Buy a general ticket at the station.": "റിസർവേഷൻ ഇല്ലാത്ത ട്രെയിനാണ്, അതിനാൽ ക്ലാസ് നിരക്കുകളില്ല. സ്റ്റേഷനിൽ നിന്ന് ജനറൽ ടിക്കറ്റ് എടുക്കുക.",
-"No price found for this train.": "ഈ ട്രെയിനിന് നിരക്ക് കണ്ടെത്തിയില്ല."
+"No price found for this train.": "ഈ ട്രെയിനിന് നിരക്ക് കണ്ടെത്തിയില്ല.",
+"Too many searches. Please wait a little and try again.": "തിരയലുകൾ വളരെ കൂടി. അൽപ്പം കാത്തിരുന്ന് വീണ്ടും ശ്രമിക്കുക."
 }

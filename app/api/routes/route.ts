@@ -1,4 +1,5 @@
 import { getTripData } from "../../../lib/railradar";
+import { limited, LIMITS } from "../../../lib/rate-limit";
 import { roadLeg } from "../../../lib/road-data";
 import {
   junctionsBetween,
@@ -56,6 +57,9 @@ export async function GET(request: Request) {
   }
   if (!isRealDate(query.date)) return badRequest("date is not a real calendar date");
   if (query.from === query.to) return badRequest("from and to must differ");
+  // After validation: a rejected request costs nothing, so it is not counted.
+  const refused = limited(request, LIMITS.routes);
+  if (refused) return refused;
 
   const searchChanges =
     searchesJunction(query.from, query.to) || (await nearJunction(query.from, query.to));

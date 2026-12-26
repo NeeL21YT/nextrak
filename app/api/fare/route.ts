@@ -1,4 +1,5 @@
 import { fareKey, fetchFares } from "../../../lib/fares";
+import { limited, LIMITS } from "../../../lib/rate-limit";
 
 export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
@@ -9,6 +10,8 @@ export async function GET(request: Request) {
     return Response.json({ error: "train, from and to are required" }, { status: 400 });
   }
   if (!fareKey()) return Response.json({ error: "Prices are not set up" }, { status: 503 });
+  const refused = limited(request, LIMITS.fare);
+  if (refused) return refused;
   try {
     return Response.json(await fetchFares(train, from, to));
   } catch (error) {

@@ -182,5 +182,6 @@
  "The price is unavailable right now.",
  "Per person, general quota. The price when you book can differ.",
  "Unreserved train, so there are no class prices. Buy a general ticket at the station.",
- "No price found for this train."
+ "No price found for this train.",
+ "Too many searches. Please wait a little and try again."
 ]

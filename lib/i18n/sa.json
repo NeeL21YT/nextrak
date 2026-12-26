@@ -182,5 +182,6 @@
 "The price is unavailable right now.": "मूल्यम् इदानीं न उपलभ्यते।",
 "Per person, general quota. The price when you book can differ.": "प्रतिजनम्, सामान्यः कोटा। चिटिकाक्रयणसमये मूल्यं भिन्नं भवेत्।",
 "Unreserved train, so there are no class prices. Buy a general ticket at the station.": "एतत् अनारक्षितं यानम्, अतः श्रेणीमूल्यानि न सन्ति। स्थानके सामान्यां चिटिकां क्रीणातु।",
-"No price found for this train.": "अस्य यानस्य मूल्यं न लब्धम्।"
+"No price found for this train.": "अस्य यानस्य मूल्यं न लब्धम्।",
+"Too many searches. Please wait a little and try again.": "अत्यधिकानि अन्वेषणानि जातानि। किञ्चित् प्रतीक्ष्य पुनः प्रयतताम्।"
 }

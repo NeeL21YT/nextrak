@@ -6,6 +6,7 @@ import { parseTrips, withTrip } from "../components/recent";
 import { planEvents } from "../components/share";
 import coords from "../lib/station-coords.json";
 import { leaveBy } from "../lib/leave";
+import { LIMITS, limited } from "../lib/rate-limit";
 import { JUNCTIONS, pickJunctions } from "../lib/junctions";
 import { getTripData } from "../lib/railradar";
 import { planTrip } from "../lib/search";
@@ -245,5 +246,39 @@ describe("ticket prices", () => {
     const { fetchMock, response } = ask({}, 200, "train=../pnr&from=RNY&to=GHY");
     expect((await response).status).toBe(400);
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("rate limits", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+  const headers = (ip: string) => ({ "x-forwarded-for": `${ip}, 10.0.0.1` });
+  const from = (ip: string) => new Request("http://test/api", { headers: headers(ip) });
+  const rule = { name: "t", client: [{ limit: 2, seconds: 60 }], everyone: { limit: 3, seconds: 60 } };
+
+  it("refuses one visitor over the limit, then lets them back", () => {
+    expect([1, 2].map(() => limited(from("1.1.1.1"), rule, 0))).toEqual([null, null]);
+    const refused = limited(from("1.1.1.1"), rule, 1000);
+    expect(refused?.status).toBe(429);
+    expect(refused?.headers.get("Retry-After")).toBe("59");
+    expect(limited(from("1.1.1.1"), rule, 60_000)).toBeNull();
+  });
+
+  it("caps everyone together, so changing address does not get round it", () => {
+    const replies = ["2", "3", "4", "5"].map((ip) => limited(from(ip), rule, 200_000));
+    expect(replies.map((r) => r?.status ?? 200)).toEqual([200, 200, 200, 429]);
+  });
+
+  it("limits a route", async () => {
+    vi.stubEnv("IRCTC_API_KEY", "re_test_not_a_real_key");
+    vi.stubGlobal("fetch", async () => Response.json({ success: true, fares: [] }));
+    const url = "http://test/api/fare?train=15614&from=RNY&to=GHY";
+    const statuses = [];
+    for (let i = 0; i <= LIMITS.fare.client[0].limit; i++) {
+      statuses.push((await fare(new Request(url, { headers: headers("9.9.9.9") }))).status);
+    }
+    expect(statuses.slice(-2)).toEqual([200, 429]);
   });
 });

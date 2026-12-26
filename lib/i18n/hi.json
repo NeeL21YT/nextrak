@@ -182,5 +182,6 @@
 "The price is unavailable right now.": "कीमत अभी नहीं मिल पा रही।",
 "Per person, general quota. The price when you book can differ.": "प्रति व्यक्ति, जनरल कोटा। टिकट लेते समय कीमत अलग हो सकती है।",
 "Unreserved train, so there are no class prices. Buy a general ticket at the station.": "यह अनारक्षित ट्रेन है, इसलिए क्लास के किराए नहीं हैं। स्टेशन पर जनरल टिकट लें।",
-"No price found for this train.": "इस ट्रेन की कोई कीमत नहीं मिली।"
+"No price found for this train.": "इस ट्रेन की कोई कीमत नहीं मिली।",
+"Too many searches. Please wait a little and try again.": "बहुत ज़्यादा खोजें हो गईं। थोड़ा रुककर फिर कोशिश करें।"
 }

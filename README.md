@@ -132,6 +132,18 @@ Sample trains are made up, and are labeled as samples wherever they appear. Live
 
 Values that go into an outside service's address are checked against a strict pattern first.
 
+### Rate limits
+
+| Route | Per visitor | All visitors |
+|---|---|---|
+| `/api/routes` | 15 a minute, 120 an hour | 60 a minute |
+| `/api/trains`, `/api/fare` | 20 a minute, 150 an hour | 60 a minute |
+| `/api/stations/location` | 30 a minute | |
+| `/api/stations/nearest` | 20 a minute | |
+| `/api/stations` | 120 a minute | |
+
+Over a limit, a route replies `429` with a `Retry-After` header. Counts are held in memory by each server instance.
+
 ### Translations
 
 The English sentence is the key, so English needs no file. Each other language is a JSON file in [`lib/i18n`](lib/i18n), loaded only when chosen. Urdu and Kashmiri are laid out right to left, and dates follow the chosen language where the browser supports it. A test checks that every language has every sentence with the same placeholders.

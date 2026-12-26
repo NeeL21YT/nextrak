@@ -182,5 +182,6 @@
 "The price is unavailable right now.": "ప్రస్తుతం ధర అందుబాటులో లేదు.",
 "Per person, general quota. The price when you book can differ.": "ఒక్కొక్కరికి, జనరల్ కోటా. బుక్ చేసేటప్పుడు ధర వేరుగా ఉండవచ్చు.",
 "Unreserved train, so there are no class prices. Buy a general ticket at the station.": "ఇది రిజర్వేషన్ లేని రైలు, కాబట్టి క్లాస్ ధరలు లేవు. స్టేషన్‌లో జనరల్ టికెట్ కొనండి.",
-"No price found for this train.": "ఈ రైలుకు ధర దొరకలేదు."
+"No price found for this train.": "ఈ రైలుకు ధర దొరకలేదు.",
+"Too many searches. Please wait a little and try again.": "చాలా ఎక్కువ సార్లు వెతికారు. కొంచెం ఆగి మళ్లీ ప్రయత్నించండి."
 }

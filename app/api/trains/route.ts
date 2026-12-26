@@ -1,4 +1,5 @@
 import { listTrains } from "../../../lib/railradar";
+import { limited, LIMITS } from "../../../lib/rate-limit";
 
 export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
@@ -10,5 +11,7 @@ export async function GET(request: Request) {
   if (Number.isNaN(Date.parse(`${date}T00:00:00Z`))) {
     return Response.json({ error: "date is not a real calendar date" }, { status: 400 });
   }
+  const refused = limited(request, LIMITS.trains);
+  if (refused) return refused;
   return Response.json(await listTrains(from, to, date, params.get("ends") === "1"));
 }

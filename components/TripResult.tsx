@@ -75,6 +75,8 @@ function Trip({ query, search }: { query: TripQuery; search: string }) {
           const { from, to, train } = (body as TripData).query;
           rememberTrip({ from, to, train, fromName: stationName(from), toName: stationName(to) });
           next = { data: body as TripData };
+        } else if (response.status === 429) {
+          next = { error: "Too many searches. Please wait a little and try again.", retry: true };
         } else if (response.status === 400 && typeof body.error === "string") {
           next = { error: body.error, retry: false };
         }
