@@ -3,6 +3,7 @@ import { MIN_RECOMMENDED_BUFFER } from "@/lib/search";
 import type { Leg, RouteOption, TripQuery, Verdict } from "@/lib/types";
 import { TIGHT_MIN, verdictFor } from "@/lib/verdict";
 import { useTimes } from "./clock";
+import { FareButton } from "./FareButton";
 import { duration, expected, otherDay, trainDelay } from "./format";
 import { useT } from "./language";
 import { rich } from "./Trans";
@@ -194,6 +195,7 @@ export function LegRow({ leg, query }: { leg: Leg; query: TripQuery }) {
       {leg.source === "sample" && (
         <p className="mt-1 text-sm">{t("Sample time, made up for this demo.")}</p>
       )}
+      <FareButton leg={leg} />
     </div>
   );
 }

@@ -176,5 +176,11 @@
 "Tap to search again for today, from now.": "आजसाठी, आत्तापासून, पुन्हा शोधण्यासाठी दाबा.",
 "Add to calendar": "कॅलेंडरमध्ये जोडा",
 "Call railway helpline 139": "रेल्वे हेल्पलाइन 139 ला कॉल करा",
-"Calendar file saved. Open it to add the reminder.": "कॅलेंडर फाइल सेव्ह झाली. रिमाइंडर जोडण्यासाठी ती उघडा."
+"Calendar file saved. Open it to add the reminder.": "कॅलेंडर फाइल सेव्ह झाली. रिमाइंडर जोडण्यासाठी ती उघडा.",
+"Checking price…": "किंमत पाहत आहोत…",
+"Ticket price": "तिकिटाची किंमत",
+"The price is unavailable right now.": "किंमत सध्या मिळत नाही.",
+"Per person, general quota. The price when you book can differ.": "प्रति व्यक्ती, जनरल कोटा. तिकीट काढताना किंमत वेगळी असू शकते.",
+"Unreserved train, so there are no class prices. Buy a general ticket at the station.": "ही अनारक्षित ट्रेन आहे, त्यामुळे श्रेणीनुसार भाडे नाही. स्टेशनवर जनरल तिकीट घ्या.",
+"No price found for this train.": "या ट्रेनची किंमत सापडली नाही."
 }

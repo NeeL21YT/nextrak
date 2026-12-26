@@ -176,5 +176,11 @@
 "Tap to search again for today, from now.": "ഇന്നത്തേക്ക്, ഇപ്പോൾ മുതൽ വീണ്ടും തിരയാൻ ടാപ്പ് ചെയ്യൂ.",
 "Add to calendar": "കലണ്ടറിൽ ചേർക്കുക",
 "Call railway helpline 139": "റെയിൽവേ ഹെൽപ്പ്‌ലൈൻ 139-ൽ വിളിക്കുക",
-"Calendar file saved. Open it to add the reminder.": "കലണ്ടർ ഫയൽ സേവ് ചെയ്തു. ഓർമ്മപ്പെടുത്തൽ ചേർക്കാൻ അത് തുറക്കുക."
+"Calendar file saved. Open it to add the reminder.": "കലണ്ടർ ഫയൽ സേവ് ചെയ്തു. ഓർമ്മപ്പെടുത്തൽ ചേർക്കാൻ അത് തുറക്കുക.",
+"Checking price…": "നിരക്ക് നോക്കുന്നു…",
+"Ticket price": "ടിക്കറ്റ് നിരക്ക്",
+"The price is unavailable right now.": "ഇപ്പോൾ നിരക്ക് ലഭ്യമല്ല.",
+"Per person, general quota. The price when you book can differ.": "ഒരാൾക്ക്, ജനറൽ ക്വോട്ട. ബുക്ക് ചെയ്യുമ്പോൾ നിരക്ക് മാറിയേക്കാം.",
+"Unreserved train, so there are no class prices. Buy a general ticket at the station.": "റിസർവേഷൻ ഇല്ലാത്ത ട്രെയിനാണ്, അതിനാൽ ക്ലാസ് നിരക്കുകളില്ല. സ്റ്റേഷനിൽ നിന്ന് ജനറൽ ടിക്കറ്റ് എടുക്കുക.",
+"No price found for this train.": "ഈ ട്രെയിനിന് നിരക്ക് കണ്ടെത്തിയില്ല."
 }

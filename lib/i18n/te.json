@@ -176,5 +176,11 @@
 "Tap to search again for today, from now.": "ఈ రోజు కోసం, ఇప్పటి నుండి మళ్లీ వెతకడానికి నొక్కండి.",
 "Add to calendar": "క్యాలెండర్‌లో చేర్చు",
 "Call railway helpline 139": "రైల్వే హెల్ప్‌లైన్ 139కు కాల్ చేయండి",
-"Calendar file saved. Open it to add the reminder.": "క్యాలెండర్ ఫైల్ సేవ్ అయింది. రిమైండర్ చేర్చడానికి దాన్ని తెరవండి."
+"Calendar file saved. Open it to add the reminder.": "క్యాలెండర్ ఫైల్ సేవ్ అయింది. రిమైండర్ చేర్చడానికి దాన్ని తెరవండి.",
+"Checking price…": "ధర చూస్తున్నాం…",
+"Ticket price": "టికెట్ ధర",
+"The price is unavailable right now.": "ప్రస్తుతం ధర అందుబాటులో లేదు.",
+"Per person, general quota. The price when you book can differ.": "ఒక్కొక్కరికి, జనరల్ కోటా. బుక్ చేసేటప్పుడు ధర వేరుగా ఉండవచ్చు.",
+"Unreserved train, so there are no class prices. Buy a general ticket at the station.": "ఇది రిజర్వేషన్ లేని రైలు, కాబట్టి క్లాస్ ధరలు లేవు. స్టేషన్‌లో జనరల్ టికెట్ కొనండి.",
+"No price found for this train.": "ఈ రైలుకు ధర దొరకలేదు."
 }

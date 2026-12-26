@@ -176,5 +176,11 @@
 "Tap to search again for today, from now.": "आइ लेल, एखन सँ, फेर तकबाक लेल दबाउ।",
 "Add to calendar": "कैलेंडर मे जोड़ू",
 "Call railway helpline 139": "रेलवे हेल्पलाइन 139 पर कॉल करू",
-"Calendar file saved. Open it to add the reminder.": "कैलेंडर फाइल सेव भऽ गेल। रिमाइंडर जोड़बाक लेल एकरा खोलू।"
+"Calendar file saved. Open it to add the reminder.": "कैलेंडर फाइल सेव भऽ गेल। रिमाइंडर जोड़बाक लेल एकरा खोलू।",
+"Checking price…": "दाम देखि रहल छी…",
+"Ticket price": "टिकटक दाम",
+"The price is unavailable right now.": "दाम एखन नहि भेटि रहल अछि।",
+"Per person, general quota. The price when you book can differ.": "प्रति व्यक्ति, जनरल कोटा। टिकट लैत काल दाम अलग भऽ सकैत अछि।",
+"Unreserved train, so there are no class prices. Buy a general ticket at the station.": "ई बिना आरक्षणक ट्रेन अछि, तेँ क्लासक भाड़ा नहि अछि। स्टेशन पर जनरल टिकट लिअ।",
+"No price found for this train.": "एहि ट्रेनक कोनो दाम नहि भेटल।"
 }

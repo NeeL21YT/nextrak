@@ -176,5 +176,11 @@
 "Tap to search again for today, from now.": "আজকের জন্য, এখন থেকে, আবার খুঁজতে ট্যাপ করুন।",
 "Add to calendar": "ক্যালেন্ডারে যোগ করুন",
 "Call railway helpline 139": "রেলওয়ে হেল্পলাইন 139-এ কল করুন",
-"Calendar file saved. Open it to add the reminder.": "ক্যালেন্ডার ফাইল সেভ হয়েছে। রিমাইন্ডার যোগ করতে এটি খুলুন।"
+"Calendar file saved. Open it to add the reminder.": "ক্যালেন্ডার ফাইল সেভ হয়েছে। রিমাইন্ডার যোগ করতে এটি খুলুন।",
+"Checking price…": "দাম দেখা হচ্ছে…",
+"Ticket price": "টিকিটের দাম",
+"The price is unavailable right now.": "এখন দাম পাওয়া যাচ্ছে না।",
+"Per person, general quota. The price when you book can differ.": "জনপ্রতি, জেনারেল কোটা। টিকিট কাটার সময় দাম আলাদা হতে পারে।",
+"Unreserved train, so there are no class prices. Buy a general ticket at the station.": "অসংরক্ষিত ট্রেন, তাই শ্রেণি অনুযায়ী দাম নেই। স্টেশনে জেনারেল টিকিট কিনুন।",
+"No price found for this train.": "এই ট্রেনের কোনো দাম পাওয়া যায়নি।"
 }

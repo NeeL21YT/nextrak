@@ -27,6 +27,7 @@ New here? Tap **Try the demo** to fill in a sample trip from Udalguri to Guwahat
 - **By road** shows the drive to a nearby junction for an onward train, or the drive all the way.
 - **Running late?** Move the slider to see which options you would still make. Missed ones drop to the bottom.
 - **Someone waiting?** Use **Share picture** or **Share text** to send them your new trains and arrival time.
+- **Ticket price** shows what each class costs on that train, per person in the general quota.
 - **Add to calendar** saves a reminder for each new train.
 - **Call railway helpline 139** is at the bottom of the results.
 
@@ -52,7 +53,7 @@ npm run dev
 
 Then open http://localhost:3000.
 
-For live train times, copy `.env.example` to `.env.local` and add a [RailRadar](https://railradar.in) API key. A [RailCore](https://railcore.tech/developers) key adds a timetable backup. Without a key, Nextrak shows made-up sample trains, labelled as samples.
+For live train times, copy `.env.example` to `.env.local` and add a [RailRadar](https://railradar.in) API key. A [RailCore](https://railcore.tech/developers) key adds a timetable backup, and an [IRCTC API](https://irctc.dev) key adds ticket prices. Without a key, Nextrak shows made-up sample trains, labelled as samples.
 
 ## Data credits
 

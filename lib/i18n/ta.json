@@ -176,5 +176,11 @@
 "Tap to search again for today, from now.": "இன்றைக்கு, இப்போதிலிருந்து மீண்டும் தேடத் தட்டுங்கள்.",
 "Add to calendar": "காலெண்டரில் சேர்",
 "Call railway helpline 139": "ரயில்வே உதவி எண் 139-ஐ அழை",
-"Calendar file saved. Open it to add the reminder.": "காலெண்டர் கோப்பு சேமிக்கப்பட்டது. நினைவூட்டலைச் சேர்க்க அதைத் திறக்கவும்."
+"Calendar file saved. Open it to add the reminder.": "காலெண்டர் கோப்பு சேமிக்கப்பட்டது. நினைவூட்டலைச் சேர்க்க அதைத் திறக்கவும்.",
+"Checking price…": "கட்டணத்தைப் பார்க்கிறோம்…",
+"Ticket price": "டிக்கெட் கட்டணம்",
+"The price is unavailable right now.": "இப்போது கட்டணம் கிடைக்கவில்லை.",
+"Per person, general quota. The price when you book can differ.": "ஒருவருக்கு, பொது ஒதுக்கீடு. முன்பதிவு செய்யும்போது கட்டணம் மாறலாம்.",
+"Unreserved train, so there are no class prices. Buy a general ticket at the station.": "இது முன்பதிவு இல்லாத ரயில், அதனால் வகுப்புக் கட்டணங்கள் இல்லை. நிலையத்தில் பொது டிக்கெட் வாங்கவும்.",
+"No price found for this train.": "இந்த ரயிலுக்குக் கட்டணம் கிடைக்கவில்லை."
 }

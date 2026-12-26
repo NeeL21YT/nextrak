@@ -176,5 +176,11 @@
  "Tap to search again for today, from now.",
  "Add to calendar",
  "Call railway helpline 139",
- "Calendar file saved. Open it to add the reminder."
+ "Calendar file saved. Open it to add the reminder.",
+ "Checking price…",
+ "Ticket price",
+ "The price is unavailable right now.",
+ "Per person, general quota. The price when you book can differ.",
+ "Unreserved train, so there are no class prices. Buy a general ticket at the station.",
+ "No price found for this train."
 ]

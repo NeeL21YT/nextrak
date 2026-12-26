@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { GET as fare } from "../app/api/fare/route";
 import { POST } from "../app/api/stations/nearest/route";
 import { calendarFile } from "../components/calendar";
 import { parseTrips, withTrip } from "../components/recent";
@@ -187,5 +188,62 @@ describe("nearest station", () => {
     for (const bad of [{}, { lat: "1", lng: 2 }, { lat: 91, lng: 0 }, null]) {
       expect((await post(bad)).status).toBe(400);
     }
+  });
+});
+
+describe("ticket prices", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+    vi.restoreAllMocks();
+  });
+  const KEY = "re_test_not_a_real_key";
+  const ask = (reply: unknown, status = 200, query = "train=15614&from=RNY&to=GHY") => {
+    vi.stubEnv("IRCTC_API_KEY", KEY);
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const fetchMock = vi.fn(async (url: string, init: RequestInit) => {
+      void url;
+      void init;
+      return Response.json(reply, { status });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    return { fetchMock, response: fare(new Request(`http://test/api/fare?${query}`)) };
+  };
+
+  it("lists classes, cheapest first, with the key in a header only", async () => {
+    const { fetchMock, response } = ask({
+      success: true,
+      fares: [
+        { class: "3A", className: "Third AC", totalFare: 505 },
+        { class: "SL", className: "Sleeper", totalFare: 145 },
+        { class: "1A", totalFare: 0 },
+      ],
+    });
+    expect(await (await response).json()).toEqual({
+      fares: [
+        { code: "SL", name: "Sleeper", rupees: 145 },
+        { code: "3A", name: "Third AC", rupees: 505 },
+      ],
+    });
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).not.toContain(KEY);
+    expect(init.headers).toMatchObject({ "x-api-key": KEY });
+  });
+
+  it("says when a train is unreserved", async () => {
+    const { response } = ask({ success: false, code: "UNRESERVED_TRAIN" }, 400);
+    expect(await (await response).json()).toEqual({ fares: [], unreserved: true });
+  });
+
+  it("hides the key and the details when the service fails", async () => {
+    const res = await ask({ success: false }, 503).response;
+    expect(res.status).toBe(502);
+    expect(JSON.stringify([await res.json(), vi.mocked(console.warn).mock.calls])).not.toContain(KEY);
+  });
+
+  it("rejects a train number that could change the address", async () => {
+    const { fetchMock, response } = ask({}, 200, "train=../pnr&from=RNY&to=GHY");
+    expect((await response).status).toBe(400);
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });

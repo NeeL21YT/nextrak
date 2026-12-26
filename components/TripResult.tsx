@@ -7,6 +7,7 @@ import { MIN_RECOMMENDED_BUFFER, planTrip } from "@/lib/search";
 import { addStationNames, stationName } from "@/lib/stations";
 import type { TripData, TripPlan, TripQuery } from "@/lib/types";
 import { DelaySlider } from "./DelaySlider";
+import { FareButton } from "./FareButton";
 import { useNow, useTimes } from "./clock";
 import { dateLabel, departureState, duration, expected, trainDelay } from "./format";
 import { GapLine } from "./GapLine";
@@ -284,6 +285,7 @@ function OriginalVerdict({
           {t("Scheduled {time}", { time: timeIST(Date.parse(leg.dep)) })}
         </p>
       )}
+      <FareButton leg={leg} />
     </div>
   );
 }
