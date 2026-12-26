@@ -11,6 +11,7 @@ import { NearestStation } from "./NearestStation";
 import { RecentTrips } from "./RecentTrips";
 import { StationDistance } from "./StationDistance";
 import { StationPicker } from "./StationPicker";
+import { TellUs, type Told } from "./TellUs";
 import { TrainPicker } from "./TrainPicker";
 import type { Station } from "@/lib/station-search";
 
@@ -66,8 +67,20 @@ export function SearchForm() {
     );
   }
 
+  /** What Gemini read from the passenger's words. They check it, then search. */
+  function fillTold(told: Told) {
+    if (told.from) setFrom(told.from);
+    if (told.to) setTo(told.to);
+    setTrain(told.train);
+    setDemoRuns((n) => n + 1);
+    setPickedDate(told.date || null);
+    setPickedAt(told.time || null);
+    setDemoNote("");
+  }
+
   return (
     <>
+      <TellUs onTold={fillTold} />
       <Form
         action="/trip"
         onSubmit={(event) => {

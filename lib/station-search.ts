@@ -21,3 +21,25 @@ export function searchStationList(list: Station[], query: string, limit = 10): S
     .slice(0, limit)
     .map((entry) => entry.station);
 }
+
+const bare = (name: string) => name.toLowerCase().replace(/\s+(junction|jn\.?|railway station|station)$/, "").trim();
+
+/**
+ * The station someone meant by a name, or undefined. Major stations (`preferred`) win
+ * over others with a like name; a code is believed only if the station exists.
+ */
+export function matchStation(
+  list: Station[],
+  preferred: Station[],
+  name: string,
+  code = "",
+): Station | undefined {
+  const wanted = bare(name);
+  const exact = (s: Station) => !!wanted && bare(s.name) === wanted;
+  return (
+    preferred.find(exact) ??
+    list.find(exact) ??
+    [...preferred, ...list].find((s) => s.code === code.trim().toUpperCase()) ??
+    (wanted.length >= 4 ? list.find((s) => bare(s.name).startsWith(wanted)) : undefined)
+  );
+}

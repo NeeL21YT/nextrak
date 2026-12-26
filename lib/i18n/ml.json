@@ -183,5 +183,19 @@
 "Per person, general quota. The price when you book can differ.": "ഒരാൾക്ക്, ജനറൽ ക്വോട്ട. ബുക്ക് ചെയ്യുമ്പോൾ നിരക്ക് മാറിയേക്കാം.",
 "Unreserved train, so there are no class prices. Buy a general ticket at the station.": "റിസർവേഷൻ ഇല്ലാത്ത ട്രെയിനാണ്, അതിനാൽ ക്ലാസ് നിരക്കുകളില്ല. സ്റ്റേഷനിൽ നിന്ന് ജനറൽ ടിക്കറ്റ് എടുക്കുക.",
 "No price found for this train.": "ഈ ട്രെയിനിന് നിരക്ക് കണ്ടെത്തിയില്ല.",
-"Too many searches. Please wait a little and try again.": "തിരയലുകൾ വളരെ കൂടി. അൽപ്പം കാത്തിരുന്ന് വീണ്ടും ശ്രമിക്കുക."
+"Too many searches. Please wait a little and try again.": "തിരയലുകൾ വളരെ കൂടി. അൽപ്പം കാത്തിരുന്ന് വീണ്ടും ശ്രമിക്കുക.",
+"Tell us what happened": "എന്താണ് സംഭവിച്ചതെന്ന് പറയൂ",
+"Type or speak, in your own language.": "നിങ്ങളുടെ ഭാഷയിൽ ടൈപ്പ് ചെയ്യൂ അല്ലെങ്കിൽ പറയൂ.",
+"I missed my train from Udalguri to Guwahati": "ഉദാൽഗുരിയിൽ നിന്ന് ഗുവാഹത്തിയിലേക്കുള്ള എന്റെ ട്രെയിൻ പോയി",
+"Speak": "പറയൂ",
+"Stop": "നിർത്തൂ",
+"Fill my trip": "എന്റെ യാത്ര പൂരിപ്പിക്കൂ",
+"Reading your trip…": "നിങ്ങളുടെ യാത്ര വായിക്കുന്നു…",
+"Listening…": "കേൾക്കുന്നു…",
+"We heard: {text}": "ഞങ്ങൾ കേട്ടത്: {text}",
+"Check the details, then tap Find my options.": "വിവരങ്ങൾ പരിശോധിച്ച് ‘എനിക്കുള്ള വഴികൾ കാണിക്കൂ’ അമർത്തൂ.",
+"We could not read a trip from that. Say where you are and where you are going.": "അതിൽ നിന്ന് യാത്ര മനസ്സിലായില്ല. നിങ്ങൾ എവിടെയാണെന്നും എവിടേക്കാണ് പോകേണ്ടതെന്നും പറയൂ.",
+"The assistant is not available. Fill in the form below.": "സഹായി ഇപ്പോൾ ലഭ്യമല്ല. താഴെയുള്ള ഫോം പൂരിപ്പിക്കൂ.",
+"Allow the microphone to speak your trip.": "യാത്ര പറഞ്ഞറിയിക്കാൻ മൈക്രോഫോൺ അനുവദിക്കൂ.",
+"Your words are sent to Google Gemini to read your trip. Nextrak does not save them.": "യാത്ര മനസ്സിലാക്കാൻ നിങ്ങളുടെ വാക്കുകൾ Google Gemini-ലേക്ക് അയയ്ക്കുന്നു. Nextrak അവ സൂക്ഷിക്കുന്നില്ല."
 }

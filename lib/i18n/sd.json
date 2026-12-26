@@ -183,5 +183,19 @@
 "Per person, general quota. The price when you book can differ.": "हर हिक माण्हूअ लाइ, जनरल कोटा। टिकट वठण महिल अघु धार थी सघे थो।",
 "Unreserved train, so there are no class prices. Buy a general ticket at the station.": "हीअ रिज़र्वेशन बिना वारी ट्रेन आहे, तंहिंकरे क्लास जा अघ कोन आहिन। स्टेशन तां जनरल टिकट वठो।",
 "No price found for this train.": "हिन ट्रेन जो को अघु कोन मिलियो।",
-"Too many searches. Please wait a little and try again.": "तमाम घणियूं ॻोल्हाऊं थी वयूं। थोरो तरसी वरी कोशिश कयो।"
+"Too many searches. Please wait a little and try again.": "तमाम घणियूं ॻोल्हाऊं थी वयूं। थोरो तरसी वरी कोशिश कयो।",
+"Tell us what happened": "असांखे ॿुधायो छा थियो",
+"Type or speak, in your own language.": "पंहिंजी ॿोलीअ में लिखो या ॻाल्हायो।",
+"I missed my train from Udalguri to Guwahati": "मुंहिंजी उदालगुड़ी खां गुवाहाटी वारी रेल छुटी वेई",
+"Speak": "ॻाल्हायो",
+"Stop": "रोको",
+"Fill my trip": "मुंहिंजो सफ़र भरियो",
+"Reading your trip…": "तव्हांजो सफ़र पढ़ियो पियो वञे…",
+"Listening…": "ॿुधूं था…",
+"We heard: {text}": "असां ॿुधो: {text}",
+"Check the details, then tap Find my options.": "तफ़सील जाचियो, पोइ ‘मुंहिंजा रस्ता ॻोल्हियो’ दॿायो।",
+"We could not read a trip from that. Say where you are and where you are going.": "इन मां सफ़र समझ में न आयो। ॿुधायो त तव्हां किथे आहियो ऐं किथे वञणो आहे।",
+"The assistant is not available. Fill in the form below.": "मददगार हाणे मौजूद कोन्हे। हेठियों फ़ार्म भरियो।",
+"Allow the microphone to speak your trip.": "ॻाल्हाए सफ़र ॿुधाइण लाइ माइक्रोफ़ोन जी इजाज़त ॾियो।",
+"Your words are sent to Google Gemini to read your trip. Nextrak does not save them.": "सफ़र समझण लाइ तव्हांजा लफ़्ज़ Google Gemini ॾांहुं मोकलिया वञनि था। Nextrak उन्हनि खे सांढे न रखे।"
 }

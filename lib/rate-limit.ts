@@ -13,6 +13,7 @@ export const LIMITS = {
   routes: { name: "routes", client: [minute(15), hour(120)], everyone: minute(60) },
   trains: { name: "trains", client: [minute(20), hour(150)], everyone: minute(60) },
   fare: { name: "fare", client: [minute(20), hour(150)], everyone: minute(60) },
+  ask: { name: "ask", client: [minute(6), hour(40)], everyone: minute(12) }, // a free AI quota
   location: { name: "location", client: [minute(30)] },
   nearest: { name: "nearest", client: [minute(20)] },
   stations: { name: "stations", client: [minute(120)] }, // one per pause in typing

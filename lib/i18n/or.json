@@ -183,5 +183,19 @@
 "Per person, general quota. The price when you book can differ.": "ଜଣ ପିଛା, ଜେନେରାଲ କୋଟା। ଟିକେଟ କାଟିବା ବେଳେ ଦାମ ଅଲଗା ହୋଇପାରେ।",
 "Unreserved train, so there are no class prices. Buy a general ticket at the station.": "ଏହା ଅସଂରକ୍ଷିତ ଟ୍ରେନ, ତେଣୁ ଶ୍ରେଣୀ ଅନୁସାରେ ଭଡ଼ା ନାହିଁ। ଷ୍ଟେସନରେ ଜେନେରାଲ ଟିକେଟ କିଣନ୍ତୁ।",
 "No price found for this train.": "ଏହି ଟ୍ରେନର ଦାମ ମିଳିଲା ନାହିଁ।",
-"Too many searches. Please wait a little and try again.": "ବହୁତ ଅଧିକ ଖୋଜା ହୋଇଗଲା। ଟିକେ ଅପେକ୍ଷା କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+"Too many searches. Please wait a little and try again.": "ବହୁତ ଅଧିକ ଖୋଜା ହୋଇଗଲା। ଟିକେ ଅପେକ୍ଷା କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+"Tell us what happened": "କଣ ହେଲା ଆମକୁ କୁହନ୍ତୁ",
+"Type or speak, in your own language.": "ନିଜ ଭାଷାରେ ଲେଖନ୍ତୁ କିମ୍ବା କୁହନ୍ତୁ।",
+"I missed my train from Udalguri to Guwahati": "ମୋର ଉଦାଲଗୁରିରୁ ଗୁଆହାଟୀ ଟ୍ରେନ୍ ଛାଡ଼ିଗଲା",
+"Speak": "କୁହନ୍ତୁ",
+"Stop": "ବନ୍ଦ କରନ୍ତୁ",
+"Fill my trip": "ମୋ ଯାତ୍ରା ଭରନ୍ତୁ",
+"Reading your trip…": "ଆପଣଙ୍କ ଯାତ୍ରା ପଢ଼ାଯାଉଛି…",
+"Listening…": "ଶୁଣୁଛୁ…",
+"We heard: {text}": "ଆମେ ଶୁଣିଲୁ: {text}",
+"Check the details, then tap Find my options.": "ବିବରଣୀ ଯାଞ୍ଚ କରନ୍ତୁ, ତାପରେ ‘ମୋ ଉପାୟ ଦେଖାନ୍ତୁ’ ଦବାନ୍ତୁ।",
+"We could not read a trip from that. Say where you are and where you are going.": "ସେଥିରୁ ଯାତ୍ରା ବୁଝିହେଲା ନାହିଁ। ଆପଣ କେଉଁଠି ଅଛନ୍ତି ଏବଂ କେଉଁଠାକୁ ଯିବେ କୁହନ୍ତୁ।",
+"The assistant is not available. Fill in the form below.": "ସହାୟକ ଏବେ ଉପଲବ୍ଧ ନାହିଁ। ତଳେ ଥିବା ଫର୍ମ ଭରନ୍ତୁ।",
+"Allow the microphone to speak your trip.": "କହି ଯାତ୍ରା ଜଣାଇବା ପାଇଁ ମାଇକ୍ରୋଫୋନ୍ ଅନୁମତି ଦିଅନ୍ତୁ।",
+"Your words are sent to Google Gemini to read your trip. Nextrak does not save them.": "ଯାତ୍ରା ବୁଝିବା ପାଇଁ ଆପଣଙ୍କ କଥା Google Gemini କୁ ପଠାଯାଏ। Nextrak ତାହା ସଞ୍ଚୟ କରେ ନାହିଁ।"
 }

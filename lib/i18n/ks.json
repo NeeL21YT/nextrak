@@ -183,5 +183,19 @@
 "Per person, general quota. The price when you book can differ.": "فی نفر، جنرل کوٹا۔ ٹِکٹ نِنہٕ وِزِ ہیٚکہِ قۭمتھ بیٛون ٲستھ۔",
 "Unreserved train, so there are no class prices. Buy a general ticket at the station.": "یہِ چھےٚ بغٲر ریزرویشن ریل، تَوَے چھِنہٕ کلاس وار کِرایہِ۔ سٹیشنس پؠٹھ نِیِو جنرل ٹِکٹ۔",
 "No price found for this train.": "اَتھ ریلہِ ہُنٛد میوٗل نہٕ کانٛہہ قۭمتھ۔",
-"Too many searches. Please wait a little and try again.": "واریاہ زیٛادٕ ژھانٛڈ گٔے۔ کینٛہہ کال پرٲریو تہٕ بیٚیہِ کٔرِو کوٗشِش۔"
+"Too many searches. Please wait a little and try again.": "واریاہ زیٛادٕ ژھانٛڈ گٔے۔ کینٛہہ کال پرٲریو تہٕ بیٚیہِ کٔرِو کوٗشِش۔",
+"Tell us what happened": "اسہِ ؤنِو کیا سپُد",
+"Type or speak, in your own language.": "پننِہ زَبٲنۍ منٛز لیٖکھِو یا بولِو۔",
+"I missed my train from Udalguri to Guwahati": "مےٚ ژٔج اُدالگُری پؠٹھہٕ گُواہاٹی گژھن وٲلۍ ریل",
+"Speak": "بولِو",
+"Stop": "ٹھُہرٲیِو",
+"Fill my trip": "میون سفر بَرِو",
+"Reading your trip…": "تُہنٛد سفر چھُ پَرنہٕ یِوان…",
+"Listening…": "بوزان چھِ…",
+"We heard: {text}": "اسہِ بوٗز: {text}",
+"Check the details, then tap Find my options.": "تفصیل وُچھِو، پَتہٕ دَبٲیِو ‘میانہِ خٲطرٕ وَتہٕ ژھٲنٛڈِو’۔",
+"We could not read a trip from that. Say where you are and where you are going.": "اَمہِ سۭتۍ توٚگ نہٕ سفر سَمجُن۔ ؤنِو تۄہۍ کَتہِ چھِو تہٕ کوٚت گژھُن چھُ۔",
+"The assistant is not available. Fill in the form below.": "مَدَدگار چھُ نہٕ وُنۍ دٔستیاب۔ بۄنہٕ کُن فارم بَرِو۔",
+"Allow the microphone to speak your trip.": "بولِتھ سفر وَننہٕ خٲطرٕ دِیِو مایکروفونَس اِجازت۔",
+"Your words are sent to Google Gemini to read your trip. Nextrak does not save them.": "تُہنٛد سفر سَمجنہٕ خٲطرٕ چھِ تُہنٛدۍ لَفظ Google Gemini-یَس سوزنہٕ یِوان۔ Nextrak چھُ نہٕ تِم محفوٗظ تھاوان۔"
 }

@@ -183,5 +183,19 @@
 "Per person, general quota. The price when you book can differ.": "ஒருவருக்கு, பொது ஒதுக்கீடு. முன்பதிவு செய்யும்போது கட்டணம் மாறலாம்.",
 "Unreserved train, so there are no class prices. Buy a general ticket at the station.": "இது முன்பதிவு இல்லாத ரயில், அதனால் வகுப்புக் கட்டணங்கள் இல்லை. நிலையத்தில் பொது டிக்கெட் வாங்கவும்.",
 "No price found for this train.": "இந்த ரயிலுக்குக் கட்டணம் கிடைக்கவில்லை.",
-"Too many searches. Please wait a little and try again.": "அதிக தேடல்கள் ஆகிவிட்டன. சிறிது நேரம் காத்திருந்து மீண்டும் முயலவும்."
+"Too many searches. Please wait a little and try again.": "அதிக தேடல்கள் ஆகிவிட்டன. சிறிது நேரம் காத்திருந்து மீண்டும் முயலவும்.",
+"Tell us what happened": "என்ன நடந்தது என்று சொல்லுங்கள்",
+"Type or speak, in your own language.": "உங்கள் மொழியில் தட்டச்சு செய்யுங்கள் அல்லது பேசுங்கள்.",
+"I missed my train from Udalguri to Guwahati": "உதல்குரியிலிருந்து குவஹாத்தி செல்லும் ரயிலைத் தவறவிட்டேன்",
+"Speak": "பேசு",
+"Stop": "நிறுத்து",
+"Fill my trip": "என் பயணத்தை நிரப்பு",
+"Reading your trip…": "உங்கள் பயணம் படிக்கப்படுகிறது…",
+"Listening…": "கேட்கிறோம்…",
+"We heard: {text}": "நாங்கள் கேட்டது: {text}",
+"Check the details, then tap Find my options.": "விவரங்களைச் சரிபார்த்து, ‘எனக்கான வழிகளைக் காட்டு’ என்பதைத் தட்டுங்கள்.",
+"We could not read a trip from that. Say where you are and where you are going.": "அதிலிருந்து பயணம் புரியவில்லை. நீங்கள் எங்கே இருக்கிறீர்கள், எங்கே போக வேண்டும் என்று சொல்லுங்கள்.",
+"The assistant is not available. Fill in the form below.": "உதவியாளர் இப்போது கிடைக்கவில்லை. கீழே உள்ள படிவத்தை நிரப்புங்கள்.",
+"Allow the microphone to speak your trip.": "பேசிப் பயணத்தைச் சொல்ல மைக்ரோஃபோனை அனுமதியுங்கள்.",
+"Your words are sent to Google Gemini to read your trip. Nextrak does not save them.": "பயணத்தைப் புரிந்துகொள்ள உங்கள் சொற்கள் Google Gemini-க்கு அனுப்பப்படுகின்றன. Nextrak அவற்றைச் சேமிப்பதில்லை."
 }

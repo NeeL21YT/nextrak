@@ -183,5 +183,19 @@
 "Per person, general quota. The price when you book can differ.": "प्रतिजनम्, सामान्यः कोटा। चिटिकाक्रयणसमये मूल्यं भिन्नं भवेत्।",
 "Unreserved train, so there are no class prices. Buy a general ticket at the station.": "एतत् अनारक्षितं यानम्, अतः श्रेणीमूल्यानि न सन्ति। स्थानके सामान्यां चिटिकां क्रीणातु।",
 "No price found for this train.": "अस्य यानस्य मूल्यं न लब्धम्।",
-"Too many searches. Please wait a little and try again.": "अत्यधिकानि अन्वेषणानि जातानि। किञ्चित् प्रतीक्ष्य पुनः प्रयतताम्।"
+"Too many searches. Please wait a little and try again.": "अत्यधिकानि अन्वेषणानि जातानि। किञ्चित् प्रतीक्ष्य पुनः प्रयतताम्।",
+"Tell us what happened": "किं जातम् इति वदतु",
+"Type or speak, in your own language.": "स्वभाषया लिखतु वा वदतु।",
+"I missed my train from Udalguri to Guwahati": "उदालगुरीतः गुवाहाटीं गच्छत् मम रेलयानं गतम्",
+"Speak": "वदतु",
+"Stop": "स्थगयतु",
+"Fill my trip": "मम यात्रां पूरयतु",
+"Reading your trip…": "भवतः यात्रा पठ्यते…",
+"Listening…": "शृणुमः…",
+"We heard: {text}": "वयं श्रुतवन्तः: {text}",
+"Check the details, then tap Find my options.": "विवरणं परीक्ष्य ‘मम विकल्पान् अन्विष्यतु’ नुदतु।",
+"We could not read a trip from that. Say where you are and where you are going.": "तस्मात् यात्रा न ज्ञाता। भवान् कुत्र अस्ति कुत्र च गन्तव्यम् इति वदतु।",
+"The assistant is not available. Fill in the form below.": "सहायकः इदानीं न लभ्यते। अधः प्रपत्रं पूरयतु।",
+"Allow the microphone to speak your trip.": "वचनेन यात्रां वक्तुं ध्वनिग्राहकस्य अनुमतिं ददातु।",
+"Your words are sent to Google Gemini to read your trip. Nextrak does not save them.": "यात्रां ज्ञातुं भवतः शब्दाः Google Gemini प्रति प्रेष्यन्ते। Nextrak तान् न रक्षति।"
 }

@@ -183,5 +183,19 @@
 "Per person, general quota. The price when you book can differ.": "सोरबा सेनि, जेनेरेल कटा। टिकेट बायनाय समाव बेसेन गुबुन जानो हागौ।",
 "Unreserved train, so there are no class prices. Buy a general ticket at the station.": "रिजार्भ गैयि रेल, बेनिखायनो क्लास बेसेन गैया। स्टेसनाव जेनेरेल टिकेट बाय।",
 "No price found for this train.": "बे रेलनि जेबो बेसेन मोनाखै।",
-"Too many searches. Please wait a little and try again.": "जोबोद गोबां नागिरनाय जाबाय। इसे नेथ'ना फिन नाजा।"
+"Too many searches. Please wait a little and try again.": "जोबोद गोबां नागिरनाय जाबाय। इसे नेथ'ना फिन नाजा।",
+"Tell us what happened": "मा जाखो जोंनो बुं",
+"Type or speak, in your own language.": "गावनि रावाव लिर एबा बुं।",
+"I missed my train from Udalguri to Guwahati": "आं उदालगुरिनिफ्राय गुवाहाटीनि ट्रेन नांगो जायाखिसै",
+"Speak": "बुं",
+"Stop": "थाद हो",
+"Fill my trip": "आंनि दावबायनाय आबुं खालाम",
+"Reading your trip…": "नोंथांनि दावबायनाय फरायगासिनो…",
+"Listening…": "खोनागासिनो…",
+"We heard: {text}": "जों खोनादों: {text}",
+"Check the details, then tap Find my options.": "गुनफोरखौ नाय, उनाव ‘आंनि लामाफोरखौ नागिरदो’ नार।",
+"We could not read a trip from that. Say where you are and where you are going.": "बेनिफ्राय दावबायनाय मिथिनो हायाखै। नोंथाङा बबेयाव दङ आरो बबेसिम थांनो बुं।",
+"The assistant is not available. Fill in the form below.": "हेफाजाबगिरिया दा मोननो हाया। गाहायनि फर्मखौ आबुं खालाम।",
+"Allow the microphone to speak your trip.": "रायनायजों दावबायनाय बुंनो माइक्रोफ'ननि गनायथि हो।",
+"Your words are sent to Google Gemini to read your trip. Nextrak does not save them.": "नोंथांनि दावबायनाय बुजिनो बाथ्राखौ Google Gemini-आव दैथायहरो। Nextrak-आ बेखौ दोनथुमा।"
 }

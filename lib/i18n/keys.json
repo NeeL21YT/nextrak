@@ -183,5 +183,19 @@
  "Per person, general quota. The price when you book can differ.",
  "Unreserved train, so there are no class prices. Buy a general ticket at the station.",
  "No price found for this train.",
- "Too many searches. Please wait a little and try again."
+ "Too many searches. Please wait a little and try again.",
+ "Tell us what happened",
+ "Type or speak, in your own language.",
+ "I missed my train from Udalguri to Guwahati",
+ "Speak",
+ "Stop",
+ "Fill my trip",
+ "Reading your trip…",
+ "Listening…",
+ "We heard: {text}",
+ "Check the details, then tap Find my options.",
+ "We could not read a trip from that. Say where you are and where you are going.",
+ "The assistant is not available. Fill in the form below.",
+ "Allow the microphone to speak your trip.",
+ "Your words are sent to Google Gemini to read your trip. Nextrak does not save them."
 ]

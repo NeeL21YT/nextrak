@@ -183,5 +183,19 @@
 "Per person, general quota. The price when you book can differ.": "প্ৰতিজনৰ, জেনেৰেল কোটা। টিকট কাটোঁতে দাম বেলেগ হ'ব পাৰে।",
 "Unreserved train, so there are no class prices. Buy a general ticket at the station.": "অসংৰক্ষিত ট্ৰেইন, সেয়ে শ্ৰেণী অনুসৰি দাম নাই। ষ্টেচনত জেনেৰেল টিকট কিনক।",
 "No price found for this train.": "এই ট্ৰেইনৰ কোনো দাম পোৱা নগ'ল।",
-"Too many searches. Please wait a little and try again.": "বহুত বেছি সন্ধান হৈছে। অলপ সময় ৰৈ আকৌ চেষ্টা কৰক।"
+"Too many searches. Please wait a little and try again.": "বহুত বেছি সন্ধান হৈছে। অলপ সময় ৰৈ আকৌ চেষ্টা কৰক।",
+"Tell us what happened": "কি হ'ল আমাক কওক",
+"Type or speak, in your own language.": "নিজৰ ভাষাত লিখক বা কওক।",
+"I missed my train from Udalguri to Guwahati": "মই ওদালগুৰিৰ পৰা গুৱাহাটীলৈ যোৱা ট্ৰেইনখন হেৰুৱালোঁ",
+"Speak": "কওক",
+"Stop": "বন্ধ কৰক",
+"Fill my trip": "মোৰ যাত্ৰা ভৰাওক",
+"Reading your trip…": "আপোনাৰ যাত্ৰা পঢ়া হৈছে…",
+"Listening…": "শুনি আছোঁ…",
+"We heard: {text}": "আমি শুনিলোঁ: {text}",
+"Check the details, then tap Find my options.": "তথ্যখিনি চাওক, তাৰ পিছত ‘মোৰ উপায় দেখুৱাওক’ টিপক।",
+"We could not read a trip from that. Say where you are and where you are going.": "ইয়াৰ পৰা যাত্ৰাটো বুজা নগ'ল। আপুনি ক'ত আছে আৰু ক'লৈ যাব কওক।",
+"The assistant is not available. Fill in the form below.": "সহায়কটো এতিয়া উপলব্ধ নহয়। তলৰ প্ৰপত্ৰখন পূৰণ কৰক।",
+"Allow the microphone to speak your trip.": "কথাৰে যাত্ৰা ক'বলৈ মাইক্ৰ'ফ'নৰ অনুমতি দিয়ক।",
+"Your words are sent to Google Gemini to read your trip. Nextrak does not save them.": "আপোনাৰ যাত্ৰা বুজিবলৈ কথাখিনি Google Gemini-লৈ পঠিওৱা হয়। Nextrak-এ সেয়া সঞ্চয় নকৰে।"
 }

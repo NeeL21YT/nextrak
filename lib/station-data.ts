@@ -10,7 +10,7 @@ import { straightLineKm, type Point } from "./geo";
 import { JUNCTIONS, pickJunctions } from "./junctions";
 import { request } from "./railradar";
 import coords from "./station-coords.json";
-import { searchStationList, type Station } from "./station-search";
+import { matchStation, searchStationList, type Station } from "./station-search";
 import { JUNCTION, STATIONS } from "./stations";
 import extra from "./stations-extra.json";
 import list from "./stations.json";
@@ -40,6 +40,13 @@ async function fetchStationPoint(code: string) {
 
 export function searchStations(query: string) {
   return { stations: searchStationList(ALL, query) };
+}
+
+const MAJOR: Station[] = Object.entries(JUNCTIONS).map(([code, name]) => ({ code, name }));
+
+export function findStation(name: string, code?: string) {
+  const found = matchStation(ALL, MAJOR, name, code);
+  return found && { code: found.code, name: found.name };
 }
 
 export function stationNames(codes: string[]) {

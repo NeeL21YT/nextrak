@@ -183,5 +183,19 @@
 "Per person, general quota. The price when you book can differ.": "प्रति व्यक्ति, जनरल कोटा। टिकट लेते समय कीमत अलग हो सकती है।",
 "Unreserved train, so there are no class prices. Buy a general ticket at the station.": "यह अनारक्षित ट्रेन है, इसलिए क्लास के किराए नहीं हैं। स्टेशन पर जनरल टिकट लें।",
 "No price found for this train.": "इस ट्रेन की कोई कीमत नहीं मिली।",
-"Too many searches. Please wait a little and try again.": "बहुत ज़्यादा खोजें हो गईं। थोड़ा रुककर फिर कोशिश करें।"
+"Too many searches. Please wait a little and try again.": "बहुत ज़्यादा खोजें हो गईं। थोड़ा रुककर फिर कोशिश करें।",
+"Tell us what happened": "हमें बताइए क्या हुआ",
+"Type or speak, in your own language.": "अपनी भाषा में लिखें या बोलें।",
+"I missed my train from Udalguri to Guwahati": "मेरी उदालगुड़ी से गुवाहाटी की ट्रेन छूट गई",
+"Speak": "बोलें",
+"Stop": "रोकें",
+"Fill my trip": "मेरी यात्रा भरें",
+"Reading your trip…": "आपकी यात्रा पढ़ी जा रही है…",
+"Listening…": "सुन रहे हैं…",
+"We heard: {text}": "हमने सुना: {text}",
+"Check the details, then tap Find my options.": "जानकारी जाँचें, फिर ‘मेरे विकल्प खोजें’ दबाएँ।",
+"We could not read a trip from that. Say where you are and where you are going.": "इससे यात्रा समझ नहीं आई। बताइए कि आप कहाँ हैं और कहाँ जाना है।",
+"The assistant is not available. Fill in the form below.": "सहायक अभी उपलब्ध नहीं है। नीचे का फ़ॉर्म भरें।",
+"Allow the microphone to speak your trip.": "बोलकर यात्रा बताने के लिए माइक्रोफ़ोन की अनुमति दें।",
+"Your words are sent to Google Gemini to read your trip. Nextrak does not save them.": "यात्रा समझने के लिए आपके शब्द Google Gemini को भेजे जाते हैं। Nextrak उन्हें सहेजता नहीं।"
 }

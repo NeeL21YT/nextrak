@@ -183,5 +183,19 @@
 "Per person, general quota. The price when you book can differ.": "प्रति व्यक्ति, जनरल कोटा। टिकट लैत काल दाम अलग भऽ सकैत अछि।",
 "Unreserved train, so there are no class prices. Buy a general ticket at the station.": "ई बिना आरक्षणक ट्रेन अछि, तेँ क्लासक भाड़ा नहि अछि। स्टेशन पर जनरल टिकट लिअ।",
 "No price found for this train.": "एहि ट्रेनक कोनो दाम नहि भेटल।",
-"Too many searches. Please wait a little and try again.": "बहुत बेसी खोज भऽ गेल। कनेक रुकि कऽ फेर कोशिश करू।"
+"Too many searches. Please wait a little and try again.": "बहुत बेसी खोज भऽ गेल। कनेक रुकि कऽ फेर कोशिश करू।",
+"Tell us what happened": "हमरा कहू की भेल",
+"Type or speak, in your own language.": "अपन भाषामे लिखू वा बाजू।",
+"I missed my train from Udalguri to Guwahati": "हमर उदालगुड़ी सँ गुवाहाटी वला ट्रेन छूटि गेल",
+"Speak": "बाजू",
+"Stop": "रोकू",
+"Fill my trip": "हमर यात्रा भरू",
+"Reading your trip…": "अहाँक यात्रा पढ़ल जा रहल अछि…",
+"Listening…": "सुनि रहल छी…",
+"We heard: {text}": "हम सुनलहुँ: {text}",
+"Check the details, then tap Find my options.": "विवरण जाँचू, तखन ‘हमर विकल्प ताकू’ दबाउ।",
+"We could not read a trip from that. Say where you are and where you are going.": "एहि सँ यात्रा बुझबामे नहि आयल। कहू जे अहाँ कतय छी आ कतय जेबाक अछि।",
+"The assistant is not available. Fill in the form below.": "सहायक एखन उपलब्ध नहि अछि। नीचाँक फॉर्म भरू।",
+"Allow the microphone to speak your trip.": "बाजि कए यात्रा कहबाक लेल माइक्रोफोनक अनुमति दिअ।",
+"Your words are sent to Google Gemini to read your trip. Nextrak does not save them.": "यात्रा बुझबाक लेल अहाँक शब्द Google Gemini केँ पठाओल जाइत अछि। Nextrak ओकरा सहेजि नहि रखैत अछि।"
 }

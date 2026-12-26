@@ -183,5 +183,19 @@
 "Per person, general quota. The price when you book can differ.": "प्रति सवारी, जनरल कोटा। टिकट लैंदे बेल्लै कीमत बक्खरी होई सकदी ऐ।",
 "Unreserved train, so there are no class prices. Buy a general ticket at the station.": "बिना रिजर्वेशन आह्ली ट्रेन ऐ, इस करी क्लास दी कीमत नेईं ऐ। स्टेशन पर जनरल टिकट लैओ।",
 "No price found for this train.": "इस ट्रेन दी कोई कीमत नेईं लब्भी।",
-"Too many searches. Please wait a little and try again.": "मती सारी खोजां होई गेइयां न। थोड़ा रुकियै परतियै कोशश करो।"
+"Too many searches. Please wait a little and try again.": "मती सारी खोजां होई गेइयां न। थोड़ा रुकियै परतियै कोशश करो।",
+"Tell us what happened": "साढ़ै कन्नै के होआ, दस्सो",
+"Type or speak, in your own language.": "अपनी भाशा च लिखो जां बोल्लो।",
+"I missed my train from Udalguri to Guwahati": "मेरी उधालगुड़ी थमां गुवाहाटी आह्ली गड्डी छुट्टी गेई",
+"Speak": "बोल्लो",
+"Stop": "रोको",
+"Fill my trip": "मेरी यात्रा भरो",
+"Reading your trip…": "थुआड़ी यात्रा पढ़ा करने आं…",
+"Listening…": "सुनै करने आं…",
+"We heard: {text}": "असें सुनेआ: {text}",
+"Check the details, then tap Find my options.": "जानकारी दिक्खो, फ्ही ‘मेरे विकल्प तुप्पो’ दब्बो।",
+"We could not read a trip from that. Say where you are and where you are going.": "इसदे कन्नै यात्रा समझ नेईं आई। दस्सो जे तुस कुत्थै ओ ते कुत्थै जाना ऐ।",
+"The assistant is not available. Fill in the form below.": "सहायक इसलै उपलब्ध नेईं ऐ। ख'ल्ल दित्ता फार्म भरो।",
+"Allow the microphone to speak your trip.": "बोल्लियै यात्रा दस्सने आस्तै माइक्रोफोन दी अनुमति देओ।",
+"Your words are sent to Google Gemini to read your trip. Nextrak does not save them.": "यात्रा समझने आस्तै थुआड़े शब्द Google Gemini गी भेजे जंदे न। Nextrak उ'नेंगी नेईं सांभदा।"
 }
